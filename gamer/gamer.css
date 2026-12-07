@@ -184,7 +184,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .quem-manifesto { max-width: 36ch; margin-bottom: 2.5rem; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.5; }
 .quem-foto { position: relative; z-index: 5; justify-self: center; width: min(100%, 24rem); transform: rotate(3deg); }
 .quem-foto .arte-moldura, .comeco-foto .arte-moldura { box-shadow: -18px 22px 0 var(--ouro); }
-.quem-foto img, .comeco-foto img { width: 100%; aspect-ratio: 596 / 794; object-fit: cover; }
+.quem-foto img { width: 100%; aspect-ratio: 596 / 794; object-fit: cover; }
+.comeco-foto img { width: 100%; height: auto; }
 .btn-claro { display: inline-block; padding: 1rem 1.6rem; background: #fff; color: #0b0b0c; font-size: .9rem; font-weight: 600;
   letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
 .btn-claro:hover { background: var(--ouro); }
@@ -193,17 +194,16 @@ button { font: inherit; color: inherit; cursor: pointer; }
    3. ONDE TUDO COMEÇOU
    ===================================================================== */
 .comeco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem 6vw; align-items: start; background: #0a0a0c; }
-.comeco-cabeca { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem 6vw; }
+.comeco-cabeca { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); align-items: center; gap: 3rem 6vw; }
 .comeco-texto { max-width: 50rem; }
-/* Foto de criança: é onde a foto da seção 2 "pousa" (gamer.js). Mesmo tamanho e proporção, para a troca não pular. */
-.comeco-foto { width: min(100%, 24rem); }
+/* Foto de criança (horizontal): é onde a foto da seção 2 (vertical) "pousa" (gamer.js). Como o formato muda,
+   no fim do caminho uma se dissolve na outra em vez de trocar seco. */
+.comeco-foto { width: 100%; }
 .comeco-foto .arte-moldura { transform: rotate(-3deg); }
-.comeco-foto figcaption { max-width: 32ch; margin-top: 1.75rem; font-size: .85rem; color: var(--ouro); }
+.comeco-foto figcaption { max-width: 32ch; margin-top: 2.75rem; font-size: .85rem; color: var(--ouro); }
 .arte-moldura .morph-camada { position: absolute; z-index: 1; left: var(--borda); top: var(--borda); width: calc(100% - 2 * var(--borda));
-  height: calc(100% - 2 * var(--borda)); object-fit: cover; opacity: 0; }
+  height: calc(100% - 2 * var(--borda)); object-fit: cover; object-position: 80% 50%; opacity: 0; }
 .morph-ativo [data-morph-para] .arte-moldura { opacity: 0; }
-.morph-ativo [data-morph-para].morph-fim .arte-moldura { opacity: 1; }
-.morph-ativo [data-morph-de].morph-fim { opacity: 0; }
 .comeco-cabeca h2 { margin-bottom: 1.25rem; }
 .comeco-intro { max-width: 46ch; color: var(--texto-2); font-size: 1.15rem; }
 

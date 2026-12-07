@@ -296,7 +296,8 @@
   /* =================================================================== foto que viaja
      A foto da seção 2 desce até o lugar da foto de criança (seção 3) e vira ela no caminho.
      Do início ao fim ela fica parada no meio da tela enquanto a página passa (y acompanha o scroll 1:1);
-     x, giro e tamanho mudam com ease. Ao chegar, troca pela foto de verdade (que tem o alt). */
+     x, giro e tamanho mudam com ease. Como a de cima é vertical e a de baixo horizontal, no último trecho
+     uma se dissolve na outra (opacity), em vez de trocar seco na chegada. A de baixo é a que tem o alt. */
   function fotoViajante() {
     const de = document.querySelector('[data-morph-de]');
     const para = document.querySelector('[data-morph-para]');
@@ -319,27 +320,25 @@
     const centro = (el) => {
       let x = el.offsetWidth / 2, y = el.offsetHeight / 2;
       for (let e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
-      return { x, y, w: el.offsetWidth };
+      return { x, y, w: el.offsetWidth, h: el.offsetHeight };
     };
     const dx = () => centro(moldPara).x - centro(moldDe).x;
     const dy = () => centro(moldPara).y - centro(moldDe).y;
-    const escala = () => centro(moldPara).w / centro(moldDe).w;
+    // formatos diferentes: chega com a mesma área da foto de baixo, para a dissolução não "inchar" nem "murchar"
+    const escala = () => { const a = centro(moldPara), b = centro(moldDe); return Math.sqrt((a.w * a.h) / (b.w * b.h)); };
 
     const tl = gsap.timeline({
       scrollTrigger: {
         start: () => centro(moldDe).y - innerHeight / 2,
         end: () => centro(moldPara).y - innerHeight / 2,
         scrub: true, invalidateOnRefresh: true
-      },
-      onUpdate: () => {
-        const fim = tl.progress() >= 0.999;
-        de.classList.toggle('morph-fim', fim);
-        para.classList.toggle('morph-fim', fim);
       }
     });
     tl.fromTo(de, { y: 0 }, { y: dy, ease: 'none', duration: 1 }, 0);
     tl.fromTo(de, { x: 0, rotation: 3, scale: 1 }, { x: dx, rotation: -3, scale: escala, ease: 'power2.inOut', duration: 1 }, 0);
     tl.fromTo(camada, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.4 }, 0.3);
+    tl.fromTo(de, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.3 }, 0.7);
+    tl.fromTo(moldPara, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.3 }, 0.7);
   }
 
   /* =================================================================== no celular: Shorts do YouTube
