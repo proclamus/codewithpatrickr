@@ -279,35 +279,44 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .trofeu-historia { color: var(--texto-2); font-size: .95rem; }
 
 /* =====================================================================
-   5. FIGURAS QUE CONHECI
+   5. NO CELULAR
+   Cada aparelho é um link para o Short no YouTube (funciona sem JS). Com JS, o toque troca
+   a capa pelo player sem cookies (gamer.js · videosCelular), só depois do clique: nada do
+   YouTube carrega antes disso, então a nota de velocidade não muda.
    ===================================================================== */
-.figuras { position: relative; background: #0a0a0c; overflow: hidden; }
-.figuras-cabeca { margin-bottom: 4rem; }
-.polaroids { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem 3vw; }
-/* Fotos "jogadas na mesa": a rotação final mora no figure (--rot); o li fica livre para o parallax (gamer.js) */
-.polaroid { position: relative; width: min(100%, 22rem); }
-.polaroid figure { position: relative; padding: .8rem .8rem 0; background: #F6F3EC; color: #141414; box-shadow: 0 24px 50px #000b;
-  transform: rotate(var(--rot, 0deg)); }
-/* fita adesiva (só CSS) */
-.polaroid figure::before { content: ""; position: absolute; z-index: 1; top: -14px; left: 50%; width: 6.5rem; height: 1.9rem; margin-left: -3.25rem;
-  background: repeating-linear-gradient(90deg, #ffffff14 0 3px, transparent 3px 7px), #EDE3C4c7; box-shadow: 0 1px 3px #0003;
-  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 9%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 91%, 4% 100%, 0 92%);
-  transform: rotate(var(--fita, -3deg)); }
-.polaroid:nth-child(2) figure::before { --fita: 4deg; }
-@media (hover: hover) and (pointer: fine) {
-  .polaroid:hover { z-index: 5; }
-  .polaroid:hover figure { transform: translateY(-8px) rotate(0deg); box-shadow: 0 40px 70px #000d; }
-}
+.j-cr { --cor: #1F6FE0; --tinta: #FFFFFF; --acento: #F6C343; }
+.j-bs { --cor: #FFC21A; --tinta: #141210; --acento: #8E3BF2; }
+.celular { position: relative; background: #0a0a0c; overflow: hidden; }
+.celular-cabeca { margin-bottom: 4rem; }
+.celular-intro { margin-top: 1rem; max-width: 34ch; color: var(--texto-2); }
+.celulares { display: flex; flex-wrap: wrap; justify-content: center; gap: 3rem 6vw; }
+.celular-item { width: min(100%, 19rem); text-align: center; }
+.celular-item:nth-child(2) { margin-top: 4rem; }
+.celular-item h3 { margin-top: 1.6rem; font: 900 2rem/1 var(--titulo); text-transform: uppercase; }
+.celular-item .trofeu-meta { margin-top: .4rem; }
+/* aparelho só em CSS: moldura, câmera e um brilho na cor do jogo atrás */
+.aparelho { position: relative; padding: 10px; border-radius: 2.4rem; background: #18181c;
+  box-shadow: inset 0 0 0 2px #ffffff1a, 0 30px 60px #000c, 0 0 80px -10px color-mix(in srgb, var(--cor) 55%, transparent); }
+.aparelho::before { content: ""; position: absolute; z-index: 2; top: 18px; left: 50%; width: 4.5rem; height: 1.1rem; margin-left: -2.25rem;
+  border-radius: 1rem; background: #000; pointer-events: none; }
+.aparelho-tela { position: relative; aspect-ratio: 9 / 16; border-radius: 1.8rem; overflow: hidden; background: #000; }
+.yt-fachada, .celular-video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-fachada { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; text-decoration: none;
+  color: var(--tinta);
+  background:
+    radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--acento) 55%, transparent), transparent 60%),
+    repeating-linear-gradient(135deg, #ffffff10 0 14px, transparent 14px 28px),
+    var(--cor); }
+.yt-fachada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.yt-nome { position: relative; font: 900 clamp(2.6rem, 5vw, 3.4rem)/.9 var(--titulo); text-transform: uppercase; text-shadow: 0 2px 0 #00000026; }
+.yt-play { position: relative; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--tinta); box-shadow: 0 10px 30px #0006; }
+.yt-play::after { content: ""; position: absolute; top: 50%; left: 54%; border-style: solid; border-width: .85rem 0 .85rem 1.4rem;
+  border-color: transparent transparent transparent var(--cor); transform: translate(-50%, -50%); }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .polaroid.pousou figure { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s; }
+  .yt-play { transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
+  .yt-fachada:hover .yt-play { transform: scale(1.12); }
 }
-.figuras-flash { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; }
-.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.polaroid figcaption { padding: .9rem .2rem 1.2rem; font-size: .85rem; }
-.polaroid figcaption b { display: block; font: 900 1.6rem/1 var(--titulo); text-transform: uppercase; margin-bottom: .2rem; }
-.polaroid:nth-child(1) { --rot: -6deg; }
-.polaroid:nth-child(2) { --rot: 5deg; margin-top: 2.5rem; }
-.polaroid:nth-child(3) { --rot: -2deg; }
+.yt-fachada:focus-visible { outline-offset: -6px; }
 
 /* =====================================================================
    6. CTA: TELA DE FIM DE PARTIDA
@@ -401,6 +410,8 @@ body .cursor span { color: #0b0b0c; }
 .rodape nav { display: flex; gap: 1.5rem; }
 .rodape a { text-decoration: none; }
 .rodape a:hover { color: var(--texto); }
+.rodape-aviso { flex-basis: 100%; max-width: 75ch; font-size: .75rem; line-height: 1.5; color: var(--texto-2); }
+.rodape-aviso a { text-decoration: underline; }
 
 /* =====================================================================
    CELULAR
@@ -424,12 +435,18 @@ body .cursor span { color: #0b0b0c; }
   .tv figure { padding: 6px 6px 0; border-radius: 10px; }
   .tv-tela { border-radius: 8px / 10px; }
   .tv figcaption { padding: .4rem .1rem .5rem; font-size: .58rem; letter-spacing: .06em; line-height: 1.3; }
-  /* celular: pilha deslizável na horizontal */
-  .polaroids { flex-wrap: nowrap; justify-content: flex-start; gap: 1.25rem; overflow-x: auto; overflow-y: hidden;
-    scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); margin-inline: calc(-1 * var(--margem));
-    padding: 2rem var(--margem) 3rem; overscroll-behavior-x: contain; }
-  .polaroid { flex: 0 0 78%; scroll-snap-align: center; }
-  .polaroid:nth-child(2) { margin-top: 0; }
+  /* celular: os dois aparelhos lado a lado, menores */
+  .celulares { flex-wrap: nowrap; gap: 1rem; }
+  .celular-item { width: auto; flex: 1 1 0; min-width: 0; }
+  .celular-item:nth-child(2) { margin-top: 2.5rem; }
+  .celular-item h3 { font-size: 1.35rem; margin-top: 1.1rem; }
+  .aparelho { padding: 6px; border-radius: 1.6rem; }
+  .aparelho::before { top: 12px; width: 2.6rem; height: .7rem; margin-left: -1.3rem; }
+  .aparelho-tela { border-radius: 1.25rem; }
+  .yt-fachada { gap: 1.2rem; }
+  .yt-nome { font-size: clamp(1.6rem, 8vw, 2.4rem); }
+  .yt-play { width: 3.2rem; height: 3.2rem; }
+  .yt-play::after { border-width: .6rem 0 .6rem 1rem; }
   .trofeus { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
   .trofeu-info { padding: .8rem .75rem 1rem; }
   .trofeu h3 { font-size: 1.15rem; }

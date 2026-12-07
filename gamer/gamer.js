@@ -342,41 +342,45 @@
     tl.fromTo(camada, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.4 }, 0.3);
   }
 
-  /* =================================================================== figuras: fotos jogadas na mesa
-     Uma vez, ao entrar na tela: cada polaroid voa de fora girando (25° → rotação final do CSS) e "cai"
-     (back.out), com 0,18 s entre elas, e um único flash de câmera quando a primeira pousa.
-     Desktop: vêm das laterais e depois ficam com parallax leve. Celular: vêm de baixo, dentro da pilha deslizável. */
-  function figuras() {
-    const secao = document.querySelector('#figuras');
+  /* =================================================================== no celular: Shorts do YouTube
+     Sem JS o aparelho é um link para o Short. Com JS, o toque troca a capa pelo player sem cookies,
+     só depois do clique: nada do YouTube carrega com a página. Roda mesmo com "reduzir movimento". */
+  function videosCelular() {
+    document.querySelectorAll('[data-yt]').forEach((link) => {
+      const id = link.dataset.yt;
+      if (!/^[\w-]{11}$/.test(id)) return;
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const video = document.createElement('iframe');
+        video.className = 'celular-video';
+        video.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+        video.title = link.dataset.ytTitulo || 'Vídeo';
+        video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        video.referrerPolicy = 'strict-origin-when-cross-origin';
+        link.replaceWith(video);
+        video.focus();
+      });
+    });
+  }
+
+  /* Entrada dos aparelhos: uma vez, ao entrar na tela, sobem girando de leve e "assentam" (back.out),
+     um depois do outro. No desktop, depois ficam com parallax leve em velocidades diferentes. */
+  function celulares() {
+    const secao = document.querySelector('#celular');
     if (!secao) return;
-    const fotos = [...secao.querySelectorAll('.polaroid')];
-    const figs = fotos.map((li) => li.querySelector('figure'));
-    const flash = document.createElement('div');
-    flash.className = 'figuras-flash';
-    flash.setAttribute('aria-hidden', 'true');
-    secao.appendChild(flash);
-    const desktop = matchMedia('(min-width: 900px)').matches;
-    const ORIGEM = [{ x: -0.7, y: -0.15 }, { x: 0.15, y: -0.6 }, { x: 0.75, y: -0.1 }];
-
-    const tl = gsap.timeline({
-      scrollTrigger: { trigger: secao.querySelector('.polaroids'), start: 'top 75%', once: true },
-      onComplete: () => fotos.forEach((li) => li.classList.add('pousou'))
+    const itens = [...secao.querySelectorAll('.celular-item')];
+    const aparelhos = itens.map((li) => li.querySelector('.aparelho'));
+    gsap.from(aparelhos, {
+      y: () => innerHeight * 0.35, rotation: (i) => (i % 2 ? 8 : -8), autoAlpha: 0,
+      duration: 1, ease: 'back.out(1.3)', stagger: 0.18, clearProps: 'transform,opacity,visibility',
+      scrollTrigger: { trigger: secao.querySelector('.celulares'), start: 'top 80%', once: true }
     });
-    tl.from(figs, {
-      x: (i) => (desktop ? ORIGEM[i % 3].x * innerWidth : 0),
-      y: (i) => (desktop ? ORIGEM[i % 3].y * innerHeight : innerHeight * 0.5),
-      rotation: (i) => (i % 2 ? -25 : 25),
-      autoAlpha: desktop ? 1 : 0,
-      duration: 0.9, ease: 'back.out(1.2)', stagger: 0.18, clearProps: 'transform,opacity,visibility'
-    });
-    tl.to(flash, { keyframes: [{ opacity: 0.6, duration: 0.08 }, { opacity: 0, duration: 0.17 }], ease: 'none' }, 0.9);
-
-    if (desktop) {
-      [0.08, 0.18, 0.12].forEach((v, i) => {
-        if (!fotos[i]) return;
-        gsap.fromTo(fotos[i], { yPercent: -v * 50 }, {
-          yPercent: v * 50, ease: 'none',
-          scrollTrigger: { trigger: fotos[i], start: 'top bottom', end: 'bottom top', scrub: true }
+    if (matchMedia('(min-width: 900px)').matches) {
+      [0.1, 0.22].forEach((v, i) => {
+        if (!itens[i]) return;
+        gsap.fromTo(itens[i], { yPercent: -v * 40 }, {
+          yPercent: v * 40, ease: 'none',
+          scrollTrigger: { trigger: itens[i], start: 'top bottom', end: 'bottom top', scrub: true }
         });
       });
     }
@@ -647,7 +651,7 @@
       };
     });
 
-    // A cena muda a altura da página: os gatilhos abaixo dela (polaroids, GG) se recalculam na ordem certa
+    // A cena muda a altura da página: os gatilhos abaixo dela (aparelhos, GG) se recalculam na ordem certa
     ScrollTrigger.sort();
     ScrollTrigger.refresh();
   }
@@ -655,11 +659,12 @@
   /* =================================================================== início */
   try { capa(); } catch (e) { console.error('[gamer] capa:', e); liberarCapa(); }
   try { jogarDeNovo(); } catch (e) { console.error('[gamer] jogar de novo:', e); }
+  try { videosCelular(); } catch (e) { console.error('[gamer] vídeos:', e); }
   if (!animar) { liberarCapa(); return; }
   try { saidaCapa(); } catch (e) { console.error('[gamer] saída da capa:', e); }
   try { fotoViajante(); } catch (e) { console.error('[gamer] foto:', e); raiz.classList.remove('morph-ativo'); }
   try { marcos(); } catch (e) { console.error('[gamer] marcos:', e); }
-  try { figuras(); } catch (e) { console.error('[gamer] figuras:', e); gsap.set('.polaroid figure', { clearProps: 'all' }); }
+  try { celulares(); } catch (e) { console.error('[gamer] celulares:', e); gsap.set('.aparelho', { clearProps: 'all' }); }
   try { fimDePartida(); } catch (e) { console.error('[gamer] fim de partida:', e); }
   try { tvs(); } catch (e) { console.error('[gamer] tvs:', e); gsap.set('.tv img', { clearProps: 'transform' }); }
   try { platinados(); } catch (e) { console.error('[gamer] platinados:', e); }

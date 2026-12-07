@@ -303,6 +303,7 @@ body.sem-scroll .topo { position: fixed; top: 0; left: 0; right: 0; }
 :where(.escalona.visivel) > :nth-child(3) { transition-delay: .23s; }
 :where(.escalona.visivel) > :nth-child(4) { transition-delay: .32s; }
 :where(.escalona.visivel) > :nth-child(5) { transition-delay: .41s; }
+:where(.escalona.visivel) > :nth-child(5) { transition-delay: .41s; }
 :where(.escalona.visivel) > :nth-child(6) { transition-delay: .50s; }
 :where(.escalona.visivel) > :nth-child(7) { transition-delay: .59s; }
 .escalona.assentou > * { transition-delay: 0s; }
