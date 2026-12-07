@@ -182,9 +182,6 @@ body.sem-scroll .topo { position: fixed; top: 0; left: 0; right: 0; }
 .hero-sub { font-size: var(--t-1); color: var(--cinza-texto); margin-bottom: 28px; max-width: 36ch; }
 .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 /* a assinatura do hero: o rosto aparece na primeira tela, nao no fim da pagina */
-.hero-nota { display: flex; align-items: center; gap: 13px; margin-top: 26px; max-width: 42ch; }
-.hero-nota p { font-size: .92rem; line-height: 1.5; color: var(--cinza-texto); max-width: none; }
-.hero-nota strong { display: block; color: var(--navy); font-weight: 600; }
 .hero-autor-foto { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--rosa-lavado); }
 .hero-autor-link { color: var(--rosa-link); font-weight: 600; white-space: nowrap; border-bottom: 1px solid var(--rosa-lavado); }
 .hero-autor-link:hover { border-bottom-color: var(--rosa-link); }
@@ -499,10 +496,26 @@ body.sem-scroll .topo { position: fixed; top: 0; left: 0; right: 0; }
 .quem-fatos { list-style: none; display: grid; gap: 10px; margin: 22px 0 20px; }
 .quem-fatos li { display: flex; align-items: flex-start; gap: 10px; font-size: .95rem; color: var(--navy-2); }
 .quem-fatos svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; color: var(--rosa-link); }
-.quem-link { margin-top: 4px; }
-.quem .quem-gamer { margin: 14px 0 0; font-size: .85rem; }
-.quem-gamer a { color: var(--navy-2); text-underline-offset: 3px; }
-.quem-gamer a:hover { color: var(--navy); }
+.quem-botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+/* Botão da página gamer: borda nas 5 cores dos jogos da capa de lá e um brilho que passa
+   de tempos em tempos (só transform), pra chamar o clique para a vitrine animada. */
+.btn-gamer {
+    position: relative; overflow: hidden; isolation: isolate; color: var(--navy);
+    border: 3px solid transparent; padding-left: 21px;
+    background: linear-gradient(var(--branco), var(--branco)) padding-box,
+                linear-gradient(100deg, #C8AA6E, #1F5BFF, #F5A01A, #E0262F, #1E9E4A) border-box;
+}
+.btn-gamer .seta { background: var(--navy); color: var(--branco); }
+.btn-gamer:hover { transform: translateY(-1px); box-shadow: 0 12px 28px -14px #1F5BFF, 0 10px 24px -16px #E0262F; }
+.btn-gamer::after {
+    content: ""; position: absolute; z-index: -1; inset: 0; width: 40%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.0) 20%, rgba(31,91,255,.14) 50%, transparent 80%);
+    transform: translateX(-120%) skewX(-20deg); animation: gamer-brilho 5s var(--ease) 1.5s infinite;
+}
+@keyframes gamer-brilho { 0% { transform: translateX(-120%) skewX(-20deg); } 25%, 100% { transform: translateX(320%) skewX(-20deg); } }
+@media (max-width: 560px) {
+    .quem-botoes .btn { width: 100%; justify-content: space-between; text-align: left; text-wrap: balance; }
+}
 
 /* ── Serviços: três frentes com pesos diferentes ──────────────
    Branco entre o cinza do "Quem sou eu" e o navy do "Por que".
@@ -753,5 +766,5 @@ html:not(.vira) .funcao-verso { display: none; }
     .hero-texto > *, .hero .linha, .hero-visual, .reveal, .escalona > * { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
     .traco { transform: none; transition: none; }
     mark { background-size: 100% 100%; transition: none; }
-    .funcao-giro, .funcao-virar svg, .btn, .btn .seta, .case, .case-img img, .beneficio, .passos li, .servico, .comp-card, .faq summary::after, .faq details p, .barra-fixa, .link-rosa svg { transition: none; animation: none; }
+    .funcao-giro, .funcao-virar svg, .btn, .btn .seta, .case, .case-img img, .beneficio, .passos li, .servico, .comp-card, .faq summary::after, .faq details p, .barra-fixa, .link-rosa svg, .btn-gamer::after { transition: none; animation: none; }
 }
