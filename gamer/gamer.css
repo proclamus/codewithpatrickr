@@ -194,7 +194,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
    3. ONDE TUDO COMEÇOU
    ===================================================================== */
 .comeco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem 6vw; align-items: start; background: #0a0a0c; }
-.comeco-cabeca { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); align-items: center; gap: 3rem 6vw; }
+.comeco-cabeca { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 32rem); justify-content: start; align-items: center; gap: 3rem 6vw; }
 .comeco-texto { max-width: 50rem; }
 /* Foto de criança (horizontal): é onde a foto da seção 2 (vertical) "pousa" (gamer.js). Como o formato muda,
    no fim do caminho uma se dissolve na outra em vez de trocar seco. */

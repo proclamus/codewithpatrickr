@@ -330,15 +330,17 @@
     const tl = gsap.timeline({
       scrollTrigger: {
         start: () => centro(moldDe).y - innerHeight / 2,
-        end: () => centro(moldPara).y - innerHeight / 2,
+        // termina com a foto de baixo um pouco abaixo do meio (62%): é onde a gente para para ler o título,
+        // então a troca já tem que estar completa ali, sem a foto vertical por cima da legenda
+        end: () => centro(moldPara).y - innerHeight * 0.62,
         scrub: true, invalidateOnRefresh: true
       }
     });
     tl.fromTo(de, { y: 0 }, { y: dy, ease: 'none', duration: 1 }, 0);
     tl.fromTo(de, { x: 0, rotation: 3, scale: 1 }, { x: dx, rotation: -3, scale: escala, ease: 'power2.inOut', duration: 1 }, 0);
-    tl.fromTo(camada, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.4 }, 0.3);
-    tl.fromTo(de, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.3 }, 0.7);
-    tl.fromTo(moldPara, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.3 }, 0.7);
+    tl.fromTo(camada, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.35 }, 0.2);
+    tl.fromTo(de, { opacity: 1 }, { opacity: 0, ease: 'none', duration: 0.3 }, 0.6);
+    tl.fromTo(moldPara, { opacity: 0 }, { opacity: 1, ease: 'none', duration: 0.3 }, 0.6);
   }
 
   /* =================================================================== no celular: Shorts do YouTube
