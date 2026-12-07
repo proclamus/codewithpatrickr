@@ -1,0 +1,439 @@
+/* Página gamer — direção B "Placar" (transmissão de campeonato).
+   Layout + estados de suporte das animações (gamer.js e motion.js). */
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 400 1rem/1.6 "IBM Plex Sans", system-ui, sans-serif; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure, ol, ul { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+:root {
+  --fundo: #060607;
+  --painel: #111114;
+  --texto: #F3F1EC;
+  --texto-2: #B9B5AC;
+  --ouro: #C8AA6E;
+  --linha: #ffffff1f;
+  --titulo: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --margem: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Cor de cada jogo: --cor (fundo do slide), --tinta (texto sobre a cor), --acento (detalhe) */
+.j-lol     { --cor: #C8AA6E; --tinta: #0A1428; --acento: #0AC8B9; }
+.j-rl      { --cor: #1F5BFF; --tinta: #FFFFFF; --acento: #FF8A1F; }
+.j-cs      { --cor: #F5A01A; --tinta: #141210; --acento: #5D79AE; }
+.j-btd     { --cor: #E0262F; --tinta: #FFFFFF; --acento: #FFD23F; }
+.j-mencoes { --cor: #1E9E4A; --tinta: #FFFFFF; --acento: #F7E03C; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 99; padding: .75rem 1rem; background: #fff; color: #000; }
+.pular:focus { top: 1rem; }
+
+.secao { padding: clamp(5rem, 10vw, 9rem) var(--margem); }
+.sobretitulo { margin-bottom: 1rem; font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ouro); }
+.secao h2 { font: 900 clamp(2.75rem, 7vw, 6.5rem)/1.06 var(--titulo); text-transform: uppercase; text-wrap: balance; }
+.selo { display: inline-block; margin-bottom: 1.25rem; padding: .25rem .6rem; border: 1px dashed currentColor;
+  font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+
+/* =====================================================================
+   1. CAPA
+   ===================================================================== */
+.capa { min-height: 100svh; display: grid; grid-template-rows: auto minmax(0, 1fr); grid-template-columns: minmax(0, 1fr); background: #0b0b0c; }
+.capa-topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--margem); }
+.capa-h1 { font: 900 clamp(1.1rem, 2vw, 1.4rem)/1 var(--titulo); letter-spacing: .04em; text-transform: uppercase; }
+.capa-h1 span { color: var(--ouro); }
+.capa-voltar { font-size: .85rem; text-decoration: none; opacity: .75; }
+.capa-voltar:hover { opacity: 1; }
+
+.slider { display: grid; grid-template-rows: minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+
+/* Sem JS: os 5 slides num carrossel de arrastar, todos legíveis */
+.slider-palco { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; }
+.slider-nav { display: none; }
+
+/* Com JS: slides empilhados, um visível por vez. Os escondidos ficam em display:none
+   (assim as imagens lazy deles não disputam banda com a do 1º slide, que é o LCP). */
+.js .slider-palco { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; touch-action: pan-y; user-select: none; }
+.js .slide { grid-area: 1 / 1; }
+.js .slide:not(.ativo):not(.saindo) { display: none; }
+.js .slide.ativo { z-index: 2; }
+.js .slide.saindo { z-index: 1; }
+.js .slider-nav { display: flex; }
+
+/* Entrada do 1º slide: escondido só com html.motion (gate.js), revelado pelo gamer.js */
+.motion:not(.capa-livre) .slide:first-child :is(.slide-tarja, .slide-jogo, .personagem-pulo),
+.motion:not(.capa-livre) .slide [data-contar] { opacity: 0; }
+
+.slide { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr;
+  column-gap: 2vw; padding: 0 var(--margem) 2rem; color: var(--tinta); overflow: hidden;
+  background:
+    repeating-linear-gradient(-55deg, transparent 0 22px, color-mix(in srgb, var(--tinta) 5%, transparent) 22px 23px),
+    var(--cor); }
+.slide-tarja { position: relative; z-index: 2; grid-column: 1 / -1; justify-self: start; display: flex; flex-wrap: wrap; margin-top: 1.5rem; background: #0b0b0c; color: #fff;
+  font-size: .8rem; font-weight: 600; line-height: 1; letter-spacing: .14em; text-transform: uppercase; }
+.slide-tarja span { padding: .65rem .9rem; }
+.slide-tarja span + span { background: var(--acento); color: #0b0b0c; font-variant-numeric: tabular-nums; }
+.slide-texto { align-self: end; position: relative; z-index: 2; }
+.slide-jogo .palavra { white-space: nowrap; }
+.slide-jogo { font: 900 clamp(2.4rem, 5.5vw, 5.5rem)/.9 var(--titulo); text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; margin-bottom: .5rem; }
+.slide-horas { display: flex; flex-direction: column; }
+.slide-num { font: 900 clamp(7rem, 21vw, 20rem)/.78 var(--titulo); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.slide-un { margin-top: .6rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.slide-arte { align-self: center; position: relative; z-index: 1; margin: 2rem 0 0 -4vw; }
+.slide-arte .arte-moldura img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.arte-corpo { position: relative; }
+/* Três profundidades com o mouse (gamer.js põe --mx/--my de -1 a 1 no palco; só mouse):
+   número de fundo 4px · moldura 10px · personagem 22px com até 3° */
+.slide-arte .arte-moldura {
+  box-shadow: 18px 22px 0 #0b0b0c, 0 0 48px color-mix(in srgb, var(--acento) 55%, transparent);
+  transform: translate(calc(var(--mx, 0) * 10px * var(--prof, 1)), calc(var(--my, 0) * 10px * var(--prof, 1))); }
+
+/* Personagem oficial recortado: na frente da moldura, passando da borda (~20–30% da altura dele), com sombra.
+   Camadas: .personagem (saída no scroll) > .personagem-pulo (entrada) > img (mouse). Posição por jogo:
+   --pa altura (em % da moldura) · --pd direita · --pb base. */
+.personagem { position: absolute; z-index: 3; right: var(--pd, -6%); bottom: var(--pb, 20%); height: var(--pa, 100%); pointer-events: none; }
+.personagem-pulo { height: 100%; transform-origin: 50% 100%; }
+.personagem img { height: 100%; width: auto; max-width: none; filter: drop-shadow(0 18px 18px #0006);
+  transform: translate(calc(var(--mx, 0) * 22px), calc(var(--my, 0) * 22px)) rotate(calc(var(--mx, 0) * 3deg)); }
+.personagem::after { content: ""; position: absolute; z-index: -1; left: 12%; right: 12%; bottom: -4%; height: 9%;
+  background: radial-gradient(closest-side, #000a, transparent); }
+.j-lol .personagem { --pa: 105%; --pd: -8%; --pb: 18%; }
+.j-rl  .personagem { --pa: 62%;  --pd: -7%; --pb: -12%; }
+.j-cs  .personagem { --pa: 100%; --pd: -6%; --pb: 22%; }
+/* A arte oficial do CS2 termina cortada reta nos joelhos: a base some num degradê em vez de virar uma "caixa" sobre o print */
+.j-cs .personagem img { -webkit-mask-image: linear-gradient(#000 40%, transparent 85%); mask-image: linear-gradient(#000 40%, transparent 85%); }
+.j-cs .personagem::after { content: none; }
+.j-btd .personagem { --pa: 95%;  --pd: -6%; --pb: 25%; }
+@media (min-width: 900px) and (max-height: 780px) { /* notebook baixo: o personagem não encosta no topo */
+  .j-lol .personagem { --pa: 88%; --pb: 22%; }
+  .j-cs  .personagem { --pa: 86%; --pb: 24%; }
+  .j-btd .personagem { --pa: 84%; --pb: 26%; }
+}
+
+/* Nome do jogo gigante ao fundo, em contorno, numa faixa lenta (data-marquee do motion.js). Decorativo. */
+.slide-nome { --marquee-gap: 5vw; position: absolute; z-index: 0; left: 0; right: 0; top: 50%; margin-top: -.5em; pointer-events: none;
+  font: 900 clamp(7rem, 20vw, 19rem)/1 var(--titulo); text-transform: uppercase; color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--acento) 25%, transparent); }
+.slide-nome > div { gap: 5vw; padding-right: 5vw; }
+
+/* Troca de slide: faixa diagonal (preta + cor do próximo jogo) atravessa a tela por cima de tudo */
+.troca-faixas { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.troca-faixas span { position: absolute; inset: 0; clip-path: polygon(-150% 0%, -15% 0%, -30% 100%, -165% 100%); }
+.troca-faixas .troca-preta { background: #0b0b0c; }
+.troca-faixas .troca-cor { background: var(--cor); }
+
+/* Menções: as 3 telas espalhadas para todas aparecerem (o gamer.js faz elas saírem do monte) */
+.slide-leque { transform: none; margin-left: 3vw; }
+.slide-leque .arte-corpo { display: grid; }
+.leque-carta { grid-area: 1 / 1; }
+.leque-carta:nth-child(1) { --prof: 1.6; transform: translate(-25%, -23%) rotate(-6deg) scale(.58); }
+.leque-carta:nth-child(2) { --prof: .9;  transform: translate(25%, -11%) rotate(5deg) scale(.58); }
+.leque-carta:nth-child(3) { --prof: 1.25; transform: translate(-3%, 27%) rotate(-2deg) scale(.58); }
+
+/* Número fantasma do slide, ao fundo; e uma luz na cor do jogo que segue o mouse */
+.slide::before { content: attr(data-n); position: absolute; z-index: 0; right: -1vw; bottom: -4vw; pointer-events: none;
+  font: 900 clamp(14rem, 40vw, 38rem)/.8 var(--titulo); letter-spacing: -.04em; color: transparent;
+  -webkit-text-stroke: 2px color-mix(in srgb, var(--tinta) 24%, transparent);
+  transform: translate(calc(var(--mx, 0) * -4px), calc(var(--my, 0) * -4px)); }
+.slide::after { content: ""; position: absolute; z-index: 0; left: 0; top: 0; width: 44vw; aspect-ratio: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--acento) 60%, transparent), transparent);
+  opacity: 0; transition: opacity .4s; transform: translate(calc(var(--lx, 0px) - 50%), calc(var(--ly, 0px) - 50%)); }
+.slider-palco.com-mouse .slide::after { opacity: .75; }
+
+/* ---------- moldura (capa, seção 2 e foto de criança) ----------
+   Borda sólida na cor --acento do próprio jogo (o padding mostra o fundo). Fora da capa não há --acento: fica branca.
+   O arco-íris girando ficou só nas menções honrosas (um quadrado com gradiente cônico gira atrás da imagem, só transform). */
+.arte-moldura { --borda: 4px; position: relative; display: block; padding: var(--borda); overflow: hidden; isolation: isolate;
+  background: var(--acento, #fff); }
+.arte-moldura img { position: relative; }
+.j-mencoes .arte-moldura { --borda: 14px; background: #0b0b0c; }
+.j-mencoes .arte-moldura::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 250%; aspect-ratio: 1;
+  background: conic-gradient(#C8AA6E, #1F5BFF, #0AC8B9, #1E9E4A, #F7E03C, #FF8A1F, #E0262F, #C8AA6E);
+  transform: translate(-50%, -50%); }
+@media (prefers-reduced-motion: no-preference) {
+  .j-mencoes .arte-moldura::before { animation: moldura-gira 5s linear infinite; }
+}
+@keyframes moldura-gira { to { transform: translate(-50%, -50%) rotate(1turn); } }
+
+.slider-nav { justify-content: flex-end; align-items: center; gap: .5rem; padding: 1rem var(--margem); }
+.nav-seta { min-width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff40; border-radius: 99px; background: none; font-size: 1.1rem; }
+.nav-seta:hover { border-color: #fff; }
+.nav-ponto { position: relative; width: .8rem; height: .8rem; padding: 0; border: 0; border-radius: 99px; background: #ffffff40; }
+.nav-ponto::after { content: ""; position: absolute; inset: -16px -6px; } /* área de toque de 44px */
+.nav-ponto[aria-current="true"] { width: 2.4rem; background: color-mix(in srgb, var(--cor) 40%, transparent); }
+.nav-ponto[aria-current="true"]:not(:has(.nav-progresso)) { background: var(--cor); }
+.nav-progresso { position: absolute; inset: 0; border-radius: inherit; background: var(--cor); transform: scaleX(0); transform-origin: left; }
+.nav-ponto[aria-current="true"] .nav-progresso { transform: scaleX(1); }
+.nav-pausa { min-width: 2.75rem; height: 2.75rem; margin-right: auto; border: 0; background: none; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.nav-pausa:hover { opacity: 1; }
+
+/* =====================================================================
+   2. QUEM É O PATRICK GAMER
+   ===================================================================== */
+.quem { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: 6vw; align-items: center; }
+.quem h2 { margin-bottom: 2rem; }
+.quem h2 em { font-style: normal; color: var(--ouro); }
+.quem-manifesto { max-width: 36ch; margin-bottom: 2.5rem; font-size: clamp(1.15rem, 1.8vw, 1.45rem); line-height: 1.5; }
+.quem-foto { position: relative; z-index: 5; justify-self: center; width: min(100%, 24rem); transform: rotate(3deg); }
+.quem-foto .arte-moldura, .comeco-foto .arte-moldura { box-shadow: -18px 22px 0 var(--ouro); }
+.quem-foto img, .comeco-foto img { width: 100%; aspect-ratio: 596 / 794; object-fit: cover; }
+.btn-claro { display: inline-block; padding: 1rem 1.6rem; background: #fff; color: #0b0b0c; font-size: .9rem; font-weight: 600;
+  letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+.btn-claro:hover { background: var(--ouro); }
+
+/* =====================================================================
+   3. ONDE TUDO COMEÇOU
+   ===================================================================== */
+.comeco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem 6vw; align-items: start; background: #0a0a0c; }
+.comeco-cabeca { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 3rem 6vw; }
+.comeco-texto { max-width: 50rem; }
+/* Foto de criança: é onde a foto da seção 2 "pousa" (gamer.js). Mesmo tamanho e proporção, para a troca não pular. */
+.comeco-foto { width: min(100%, 24rem); }
+.comeco-foto .arte-moldura { transform: rotate(-3deg); }
+.comeco-foto figcaption { max-width: 32ch; margin-top: 1.75rem; font-size: .85rem; color: var(--ouro); }
+.arte-moldura .morph-camada { position: absolute; z-index: 1; left: var(--borda); top: var(--borda); width: calc(100% - 2 * var(--borda));
+  height: calc(100% - 2 * var(--borda)); object-fit: cover; opacity: 0; }
+.morph-ativo [data-morph-para] .arte-moldura { opacity: 0; }
+.morph-ativo [data-morph-para].morph-fim .arte-moldura { opacity: 1; }
+.morph-ativo [data-morph-de].morph-fim { opacity: 0; }
+.comeco-cabeca h2 { margin-bottom: 1.25rem; }
+.comeco-intro { max-width: 46ch; color: var(--texto-2); font-size: 1.15rem; }
+
+.linha-tempo { position: relative; padding-left: 2.5rem; }
+.linha-traco { position: absolute; left: .5rem; top: .6rem; bottom: .6rem; width: 10px; height: calc(100% - 1.2rem); stroke: var(--ouro); stroke-width: 2; }
+.marcos { display: grid; gap: 3rem; }
+.marco { position: relative; }
+.marco::before { content: ""; position: absolute; left: calc(-2.5rem + .5rem + 5px - 7px); top: .35rem; width: 14px; height: 14px;
+  border-radius: 50%; background: #0a0a0c; border: 2px solid var(--ouro); }
+.marco-quando { font: 900 1.1rem/1 var(--titulo); color: var(--ouro); letter-spacing: .06em; margin-bottom: .4rem; }
+.marco h3 { font: 900 clamp(1.6rem, 2.6vw, 2.2rem)/1 var(--titulo); text-transform: uppercase; margin-bottom: .5rem; }
+.marco p:last-child { color: var(--texto-2); }
+
+/* Parede de TVs de tubo: 3 × 3, todas do mesmo tamanho. Moldura de plástico, tela curva, scanlines leves (sem piscar) */
+.tvs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+.tv figure { height: 100%; padding: 12px 12px 0; border-radius: 18px; background: linear-gradient(#232327, #151518); box-shadow: inset 0 1px 0 #ffffff14, 0 12px 30px #0008; }
+.tv-tela { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 14px / 18px; background: #000; }
+.tv-tela img { width: 100%; height: 100%; object-fit: cover; }
+.tv-pixel img { image-rendering: pixelated; } /* imagem na resolução original do Super Nintendo */
+.tv-tela::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background:
+    repeating-linear-gradient(transparent 0 2px, #0000002e 2px 3px),
+    radial-gradient(120% 120% at 50% 50%, transparent 55%, #000a 100%); }
+/* faixa clara que rola pela tela, como nas TVs de tubo (só transform) */
+.tv-tela::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 35%; z-index: 1; pointer-events: none;
+  background: linear-gradient(transparent, #ffffff1c, transparent); transform: translateY(-100%); }
+/* clarão do "ligar" (gamer.js) */
+.tv-luz { position: absolute; inset: 0; z-index: 3; background: #fff; opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .tv-tela::before { animation: tv-rola 6s linear infinite; }
+  .tv:nth-child(3n + 2) .tv-tela::before { animation-delay: -2s; }
+  .tv:nth-child(3n) .tv-tela::before { animation-delay: -4s; }
+}
+@keyframes tv-rola { to { transform: translateY(300%); } }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tv-tela img { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .tv:hover .tv-tela img { transform: scale(1.08); }
+}
+.tv figcaption { padding: .55rem .25rem .7rem; font-size: .72rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-2); }
+
+/* =====================================================================
+   FAIXA (marquee) entre as seções 3 e 4
+   ===================================================================== */
+.faixa { --marquee-gap: 1.5rem; overflow: hidden; background: var(--ouro); color: #0b0b0c; white-space: nowrap; }
+.faixa > div { display: flex; align-items: center; gap: 1.5rem; padding: 1rem 0 1rem 1.5rem; }
+.faixa span { font: 900 clamp(1.8rem, 3.5vw, 2.8rem)/1 var(--titulo); text-transform: uppercase; }
+.faixa i { font-style: normal; font-size: 1.2rem; }
+
+/* =====================================================================
+   4. PLATINADOS: SALA DE TROFÉUS
+   ===================================================================== */
+.platinados { background: radial-gradient(60% 50% at 50% 0%, #C8AA6E1f, transparent 70%), var(--fundo); }
+.plat-cabeca { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1rem 4vw; margin-bottom: 4rem; }
+.plat-cabeca .sobretitulo { grid-column: 1 / -1; }
+.plat-total { display: flex; align-items: baseline; gap: .6rem; font: 900 clamp(5rem, 12vw, 10rem)/.8 var(--titulo); color: var(--ouro); }
+.plat-total span + span { font-size: 1rem; font-family: "IBM Plex Sans", sans-serif; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--texto); }
+
+.trofeus { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
+.trofeu { position: relative; display: flex; flex-direction: column; background: var(--painel); border: 1px solid var(--linha); border-top: 3px solid var(--ouro); }
+.trofeu-capa { position: relative; overflow: hidden; }
+.trofeu-capa img { width: 100%; aspect-ratio: 280 / 130; object-fit: cover; }
+/* brilho que atravessa a capa: no hover (só mouse) e na cena, pelo --brilho */
+.trofeu-capa::before, .baralho-carta::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, #ffffff80 50%, transparent 65%); transform: translateX(var(--brilho, -120%)); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .trofeu:hover .trofeu-capa::before { --brilho: 120%; transition: transform .9s cubic-bezier(.2, .7, .2, 1); }
+}
+.trofeu-capa::after { z-index: 2; content: "100%"; position: absolute; top: .6rem; right: .6rem; padding: .3rem .5rem; background: var(--ouro); color: #0b0b0c;
+  font: 900 .95rem/1 var(--titulo); letter-spacing: .04em; }
+.trofeu-info { padding: 1.1rem 1.1rem 1.4rem; }
+.trofeu h3 { font: 900 1.6rem/1 var(--titulo); text-transform: uppercase; margin-bottom: .4rem; }
+.trofeu-meta { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro); margin-bottom: .75rem; }
+.trofeu-historia { color: var(--texto-2); font-size: .95rem; }
+
+/* =====================================================================
+   5. FIGURAS QUE CONHECI
+   ===================================================================== */
+.figuras { position: relative; background: #0a0a0c; overflow: hidden; }
+.figuras-cabeca { margin-bottom: 4rem; }
+.polaroids { display: flex; flex-wrap: wrap; justify-content: center; gap: 2.5rem 3vw; }
+/* Fotos "jogadas na mesa": a rotação final mora no figure (--rot); o li fica livre para o parallax (gamer.js) */
+.polaroid { position: relative; width: min(100%, 22rem); }
+.polaroid figure { position: relative; padding: .8rem .8rem 0; background: #F6F3EC; color: #141414; box-shadow: 0 24px 50px #000b;
+  transform: rotate(var(--rot, 0deg)); }
+/* fita adesiva (só CSS) */
+.polaroid figure::before { content: ""; position: absolute; z-index: 1; top: -14px; left: 50%; width: 6.5rem; height: 1.9rem; margin-left: -3.25rem;
+  background: repeating-linear-gradient(90deg, #ffffff14 0 3px, transparent 3px 7px), #EDE3C4c7; box-shadow: 0 1px 3px #0003;
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 9%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 91%, 4% 100%, 0 92%);
+  transform: rotate(var(--fita, -3deg)); }
+.polaroid:nth-child(2) figure::before { --fita: 4deg; }
+@media (hover: hover) and (pointer: fine) {
+  .polaroid:hover { z-index: 5; }
+  .polaroid:hover figure { transform: translateY(-8px) rotate(0deg); box-shadow: 0 40px 70px #000d; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .polaroid.pousou figure { transition: transform .45s cubic-bezier(.2, .7, .2, 1), box-shadow .45s; }
+}
+.figuras-flash { position: absolute; inset: 0; z-index: 6; background: #fff; opacity: 0; pointer-events: none; }
+.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.polaroid figcaption { padding: .9rem .2rem 1.2rem; font-size: .85rem; }
+.polaroid figcaption b { display: block; font: 900 1.6rem/1 var(--titulo); text-transform: uppercase; margin-bottom: .2rem; }
+.polaroid:nth-child(1) { --rot: -6deg; }
+.polaroid:nth-child(2) { --rot: 5deg; margin-top: 2.5rem; }
+.polaroid:nth-child(3) { --rot: -2deg; }
+
+/* =====================================================================
+   6. CTA: TELA DE FIM DE PARTIDA
+   ===================================================================== */
+.gg { position: relative; isolation: isolate; text-align: center; overflow: hidden; background: var(--fundo); }
+/* Fundo: uma camada por cor de jogo, trocando por opacity em 20 s (nunca background-color animado) */
+.gg-fundo { position: absolute; inset: 0; z-index: -1; }
+.gg-fundo span { position: absolute; inset: -20%; opacity: .28;
+  background: radial-gradient(45% 45% at var(--px, 50%) var(--py, 50%), color-mix(in srgb, var(--cor) 45%, transparent), transparent 70%); }
+.gg-fundo span:nth-child(1) { --px: 25%; --py: 30%; }
+.gg-fundo span:nth-child(2) { --px: 75%; --py: 25%; }
+.gg-fundo span:nth-child(3) { --px: 80%; --py: 75%; }
+.gg-fundo span:nth-child(4) { --px: 20%; --py: 75%; }
+.gg-fundo span:nth-child(5) { --px: 50%; --py: 55%; }
+@media (prefers-reduced-motion: no-preference) {
+  .gg-fundo span { opacity: 0; animation: gg-cor 20s linear infinite; }
+  .gg-fundo span:nth-child(2) { animation-delay: -16s; }
+  .gg-fundo span:nth-child(3) { animation-delay: -12s; }
+  .gg-fundo span:nth-child(4) { animation-delay: -8s; }
+  .gg-fundo span:nth-child(5) { animation-delay: -4s; }
+}
+@keyframes gg-cor { 0%, 100% { opacity: 0; } 12%, 28% { opacity: .9; } 40% { opacity: 0; } }
+
+.gg-rotulo { display: inline-block; padding: .55rem .9rem; background: var(--ouro); color: #0b0b0c; font-size: .8rem; font-weight: 600;
+  letter-spacing: .2em; text-transform: uppercase; }
+/* Placar pós-partida */
+.placar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 56rem; margin: 2.5rem auto 0; border: 1px solid var(--linha); background: #0b0b0ccc; }
+.placar li { display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem .75rem; }
+.placar li + li { border-left: 1px solid var(--linha); }
+.placar strong { font: 900 clamp(2.2rem, 4.5vw, 3.6rem)/1 var(--titulo); color: var(--texto); font-variant-numeric: tabular-nums; }
+.placar span { font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--texto-2); }
+.placar-mvp { margin-top: 1rem; font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--texto-2); }
+.placar-mvp strong { color: var(--ouro); }
+.gg-letras { font: 900 clamp(9rem, 34vw, 26rem)/.8 var(--titulo); color: var(--ouro); letter-spacing: -.02em; margin: 2rem 0 1.5rem; }
+.gg h2 { max-width: 18ch; margin: 0 auto 2.5rem; font-size: clamp(2rem, 4.5vw, 3.75rem); line-height: 1.02; }
+.gg-acoes { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 2rem; }
+.btn-gg { display: inline-block; padding: 1.15rem 2rem; background: #fff; color: #0b0b0c; font-weight: 600; letter-spacing: .04em;
+  text-decoration: none; text-transform: uppercase; }
+.btn-gg:hover { background: var(--ouro); }
+.gg-voltar { color: var(--texto-2); }
+.gg-voltar:hover { color: var(--texto); }
+.gg-particulas { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 899px) {
+  .placar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .placar li:nth-child(3) { border-left: 0; }
+  .placar li:nth-child(n + 3) { border-top: 1px solid var(--linha); }
+}
+
+/* ---------- cena dos platinados (gamer.js põe .cena-ativa) ----------
+   Sem JS / reduzir movimento: a grade normal acima. Desktop largo: a seção fica presa e os
+   7 cards saem de um baralho, abrem em leque e assentam numa fila. Telas menores: só o
+   cabeçalho e um baralho decorativo ficam presos; a grade vem depois, normal. */
+.platinados { overflow-x: clip; } /* o leque passa da borda no celular: sem rolagem lateral */
+.trofeus { position: relative; }
+.plat-baralho { display: none; }
+.baralho-carta { grid-area: 1 / 1; position: relative; overflow: hidden; width: min(62vw, 17.5rem); border: 3px solid #0b0b0c;
+  border-top-color: var(--ouro); box-shadow: 0 18px 40px #000c; }
+.baralho-carta img { width: 100%; aspect-ratio: 280 / 130; object-fit: cover; }
+
+@media (min-width: 1100px) and (min-height: 650px) {
+  .platinados.cena-ativa { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 3rem; }
+  .platinados.cena-ativa .plat-cabeca { margin-bottom: clamp(4rem, 9vh, 6rem); }
+  .platinados.cena-ativa .plat-cabeca h2 { font-size: clamp(2.6rem, 5vw, 5rem); }
+  .platinados.cena-ativa .plat-total { font-size: clamp(5rem, 9vw, 8rem); }
+  .platinados.cena-ativa .trofeus { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1rem; }
+  .platinados.cena-ativa .trofeu-info { padding: .8rem .75rem 1rem; }
+  .platinados.cena-ativa .trofeu h3 { font-size: 1.15rem; }
+  .platinados.cena-ativa .trofeu-meta { margin-bottom: 0; font-size: .68rem; letter-spacing: .06em; }
+  .platinados.cena-ativa .trofeu-historia { display: none; }
+  .platinados.cena-ativa .trofeu-capa::after { top: .4rem; right: .4rem; font-size: .75rem; }
+}
+@media (max-width: 1099px), (max-height: 649px) {
+  .platinados.cena-ativa .plat-palco { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 1.5rem; }
+  .platinados.cena-ativa .plat-cabeca { margin-bottom: 1.5rem; }
+  .platinados.cena-ativa .plat-baralho { display: grid; place-items: center; height: min(38svh, 18rem); }
+  .platinados.cena-ativa .trofeus { margin-top: 3rem; }
+}
+
+/* ---------- marcos acendem quando o traço passa (gamer.js) ---------- */
+.marco::before { transition: background-color .35s, box-shadow .35s; }
+.marco.aceso::before { background: var(--ouro); box-shadow: 0 0 0 6px #C8AA6E33; }
+
+/* ---------- cursor (motion.js) ---------- */
+body { --cursor-cor-texto: var(--ouro); }
+body .cursor span { color: #0b0b0c; }
+.js .slider-palco img { -webkit-user-drag: none; }
+
+/* ---------- rodapé ---------- */
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding: 2rem var(--margem); border-top: 1px solid var(--linha);
+  font-size: .9rem; color: var(--texto-2); }
+.rodape nav { display: flex; gap: 1.5rem; }
+.rodape a { text-decoration: none; }
+.rodape a:hover { color: var(--texto); }
+
+/* =====================================================================
+   CELULAR
+   ===================================================================== */
+@media (max-width: 899px) {
+  .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto 1fr; }
+  .slide-arte { margin: 2rem 3vw 0 0; }
+  /* personagem menor e dentro da tela */
+  .slide .personagem { --pd: 0%; --pa: 72%; --pb: 34%; }
+  .j-rl .personagem { --pa: 50%; --pb: -8%; }
+  .slide-texto { order: 1; padding-top: 1.5rem; }
+  .slider-nav { justify-content: space-between; gap: .25rem; }
+
+  .quem, .comeco { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .quem-foto, .comeco-foto { max-width: 22rem; justify-self: center; }
+  .comeco-cabeca { grid-template-columns: minmax(0, 1fr); }
+  .comeco-foto { order: -1; }
+  .slide::after { display: none; }
+  .plat-cabeca { grid-template-columns: minmax(0, 1fr); }
+  .tvs { gap: .6rem; }
+  .tv figure { padding: 6px 6px 0; border-radius: 10px; }
+  .tv-tela { border-radius: 8px / 10px; }
+  .tv figcaption { padding: .4rem .1rem .5rem; font-size: .58rem; letter-spacing: .06em; line-height: 1.3; }
+  /* celular: pilha deslizável na horizontal */
+  .polaroids { flex-wrap: nowrap; justify-content: flex-start; gap: 1.25rem; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-inline: var(--margem); margin-inline: calc(-1 * var(--margem));
+    padding: 2rem var(--margem) 3rem; overscroll-behavior-x: contain; }
+  .polaroid { flex: 0 0 78%; scroll-snap-align: center; }
+  .polaroid:nth-child(2) { margin-top: 0; }
+  .trofeus { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+  .trofeu-info { padding: .8rem .75rem 1rem; }
+  .trofeu h3 { font-size: 1.15rem; }
+  .trofeu-meta { font-size: .68rem; }
+  .trofeu-historia { font-size: .85rem; }
+  .trofeu-capa::after { font-size: .75rem; top: .4rem; right: .4rem; }
+}

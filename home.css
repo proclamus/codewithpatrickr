@@ -500,6 +500,9 @@ body.sem-scroll .topo { position: fixed; top: 0; left: 0; right: 0; }
 .quem-fatos li { display: flex; align-items: flex-start; gap: 10px; font-size: .95rem; color: var(--navy-2); }
 .quem-fatos svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 3px; color: var(--rosa-link); }
 .quem-link { margin-top: 4px; }
+.quem .quem-gamer { margin: 14px 0 0; font-size: .85rem; }
+.quem-gamer a { color: var(--navy-2); text-underline-offset: 3px; }
+.quem-gamer a:hover { color: var(--navy); }
 
 /* ── Serviços: três frentes com pesos diferentes ──────────────
    Branco entre o cinza do "Quem sou eu" e o navy do "Por que".

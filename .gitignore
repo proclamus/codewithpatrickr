@@ -1,0 +1,21 @@
+# O Cloudflare Pages publica tudo que está no repositório.
+# Aqui ficam fora os originais, rascunhos e imagens que nenhuma página usa.
+
+# Página gamer: originais (o site usa só os WebP de gamer/img/) e o protótipo das direções
+assets/projetos/gamer/
+gamer/prototipo*
+
+# Ferramentas locais (scripts de conversão e montagem)
+ferramentas/
+
+# Imagens que nenhuma página usa
+PatrickBackground.png
+PatrickBackground2.png
+assets/projetos/portfoliopessoal/
+assets/projetos/qual-gabarito/simuladotest.png
+img/eu-min.*
+img/patrick.*
+
+# Local
+.claude/settings.local.json
+my-video/
