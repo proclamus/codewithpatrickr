@@ -458,13 +458,17 @@
         onUpdate: () => { el.textContent = numero.format(Math.round(c.v)); }
       }, 0.1 + i * 0.1);
     });
-    tl.from(secao.querySelector('.placar-mvp'), { autoAlpha: 0, y: 12, duration: 0.4, ease: 'power2.out' }, 0.7);
-    // 2) GG bate, treme e explode
-    tl.fromTo(gg, { scale: 2.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'power4.in' }, 1.3);
-    tl.call(() => explosao(secao, gg), null, 1.65);
-    tl.to(secao, { keyframes: { x: [0, -6, 6, -6, 6, -6, 0] }, duration: 0.25, ease: 'none', clearProps: 'transform' }, 1.65);
+    // o card do MVP entra girando, como a carta do melhor jogador na tela de resultado
+    const mvp = secao.querySelector('.mvp-card') || secao.querySelector('.placar-mvp');
+    tl.from(mvp, { autoAlpha: 0, y: 40, scale: 0.7, rotation: -12, duration: 0.7, ease: 'back.out(1.6)' }, 0.6);
+    // 2) GG bate, treme e explode. Gatilho próprio: com o card do MVP a seção ficou alta, e o GG
+    //    tem que bater quando as letras estão na tela, não lá embaixo antes de a pessoa chegar
+    const tl2 = gsap.timeline({ scrollTrigger: { trigger: gg, start: 'top 80%', once: true } });
+    tl2.fromTo(gg, { scale: 2.4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.35, ease: 'power4.in' }, 0.15);
+    tl2.call(() => explosao(secao, gg), null, 0.5);
+    tl2.to(secao, { keyframes: { x: [0, -6, 6, -6, 6, -6, 0] }, duration: 0.25, ease: 'none', clearProps: 'transform' }, 0.5);
     // 3) texto e botão
-    tl.from(final, { y: 40, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 }, 1.9);
+    tl2.from(final, { y: 40, autoAlpha: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 }, 0.75);
   }
 
   /* "Jogar de novo ↑": volta ao topo e reinicia o slider no 1º jogo. Com Lenis a volta é suave;
