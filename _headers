@@ -15,6 +15,13 @@
   Cross-Origin-Resource-Policy: same-origin
   ! Access-Control-Allow-Origin
 
+# Prévias de site para clientes: só para quem recebe o link, fora do Google e sem cache.
+# A CSP global sai daqui (ela só libera iframe do YouTube) e vale a <meta> CSP de cada prévia,
+# que pode liberar um mapa do Google. O X-Frame-Options: DENY do bloco /* continua valendo.
+/previa/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
+
 # Cópias que não devem ir para o Google: o endereço *.pages.dev e o www
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

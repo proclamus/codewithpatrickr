@@ -1,0 +1,419 @@
+/* Juliana Duarte Advocacia · prévia conceitual
+   Conceito: "a sala dela, com a porta aberta". Madeira escura, couro, latão e papel de livro.
+   Base no celular; @media (min-width) amplia. */
+
+:root {
+    --cor-fundo: #16100C;
+    --cor-superficie: #21180F;
+    --cor-linha: #3A2C1F;
+    --cor-texto: #F1E8DA;
+    --cor-texto-suave: #BBAA94;
+    --cor-marca: #C9A15B;
+    --cor-marca-clara: #DDBB7C;
+    --cor-acento: #C9A15B;
+    --cor-sobre-acento: #16100C;
+
+    --font-titulo: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-corpo: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --raio: 3px;
+    --container: 72rem;
+    --ease: cubic-bezier(.22, .8, .24, 1);
+    --faixa: 3.25rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--faixa) + 2rem); -webkit-text-size-adjust: 100%; }
+body {
+    background: var(--cor-fundo); color: var(--cor-texto);
+    font: 400 1.0625rem/1.65 var(--font-corpo);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 5.5rem; /* o fim do rodapé não fica atrás do botão fixo de WhatsApp */
+}
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+ol, ul { list-style: none; }
+:focus-visible { outline: 2px solid var(--cor-marca-clara); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3 { font-family: var(--font-titulo); font-weight: 600; line-height: 1.1; color: var(--cor-texto); }
+h2 { font-size: clamp(2.1rem, 6vw, 3.1rem); margin-bottom: .75rem; }
+strong { font-weight: 600; color: var(--cor-texto); }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 1.25rem; }
+
+/* Marcação dos dados que faltam: visível, para ninguém confundir com informação real */
+.a-confirmar {
+    display: inline-block; padding: .05rem .45rem; border: 1px dashed var(--cor-marca);
+    border-radius: 99px; font: 600 .72rem/1.5 var(--font-corpo); color: var(--cor-marca-clara);
+    vertical-align: .12em; white-space: nowrap;
+}
+
+.faixa-previa {
+    position: sticky; top: 0; z-index: 30; min-height: var(--faixa); padding: .5rem 1rem;
+    background: var(--cor-marca); color: var(--cor-sobre-acento);
+    font-size: .8rem; line-height: 1.35; text-align: center;
+}
+.faixa-previa .a-confirmar { border-color: var(--cor-sobre-acento); color: var(--cor-sobre-acento); }
+
+/* Logo dela (JD com o traço), usado como máscara: a cor vem do degradê, e um reflexo de latão pode passar por dentro */
+.logo {
+    display: block; flex: none; aspect-ratio: 700 / 504;
+    background: linear-gradient(110deg, #E2BA88 0%, #E2BA88 40%, #FFF3DC 50%, #E2BA88 60%, #E2BA88 100%);
+    background-size: 260% 100%; background-position: 100% 0;
+    -webkit-mask: url(img/logo-360.webp) center / contain no-repeat; mask: url(img/logo-360.webp) center / contain no-repeat;
+}
+.logo-topo { height: 2.9rem; }
+
+/* Topo */
+.topo { border-bottom: 1px solid var(--cor-linha); }
+.topo-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.75rem; }
+.marca { display: inline-flex; align-items: center; gap: .9rem; text-decoration: none; }
+.marca-nome { display: flex; flex-direction: column; font-family: var(--font-titulo); font-size: 1.35rem; font-weight: 600; line-height: 1.05; }
+.marca-nome small { font-family: var(--font-corpo); font-size: .78rem; font-weight: 400; letter-spacing: .08em; color: var(--cor-texto-suave); }
+.topo-nav, .topo .topo-whats { display: none; }
+
+/* Botões */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3.1rem; padding: .75rem 1.4rem; border-radius: var(--raio);
+    font: 600 1rem/1.2 var(--font-corpo); text-decoration: none; text-align: center;
+    transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+}
+.btn svg { width: 1.2rem; height: 1.2rem; flex: none; }
+.btn-ouro { background: var(--cor-acento); color: var(--cor-sobre-acento); }
+.btn-contorno { border: 1px solid var(--cor-marca); color: var(--cor-texto); }
+@media (hover: hover) and (pointer: fine) {
+    .btn-ouro:hover { background: var(--cor-marca-clara); }
+    .btn-contorno:hover { border-color: var(--cor-marca-clara); color: var(--cor-marca-clara); }
+    .topo-nav a:hover, .contato-dados a:hover { color: var(--cor-marca-clara); }
+}
+
+/* Capa: a foto do martelo ocupa o fundo; no celular fica no alto e o texto entra por cima do degradê */
+.hero { position: relative; isolation: isolate; overflow: hidden; padding: min(66vw, 22rem) 0 3.5rem; }
+.hero-midia { position: absolute; z-index: -1; inset: 0 0 auto; height: min(96vw, 32rem); overflow: hidden; }
+.hero-foto { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; object-fit: cover; object-position: 60% 45%; }
+.hero-veu, .hero-brilho, .hero-cortina { position: absolute; inset: 0; pointer-events: none; }
+.hero-veu { background: linear-gradient(to bottom, rgba(22, 16, 12, .35), rgba(22, 16, 12, .25) 45%, var(--cor-fundo) 97%); }
+/* reflexo de latão que atravessa a foto uma vez, na entrada */
+.hero-brilho {
+    inset: -10% auto -10% 0; width: 55%; opacity: 0; mix-blend-mode: screen;
+    background: linear-gradient(100deg, transparent 20%, rgba(221, 187, 124, .32) 48%, rgba(255, 236, 200, .4) 50%, rgba(221, 187, 124, .32) 52%, transparent 80%);
+}
+.hero-cortina { background: var(--cor-fundo); opacity: 0; }
+.hero-inner { position: relative; display: grid; gap: 2.75rem; }
+.hero h1 { font-size: clamp(2.35rem, 9.5vw, 4.2rem); font-weight: 500; letter-spacing: -.01em; max-width: 15ch; text-shadow: 0 2px 30px rgba(22, 16, 12, .6); }
+.hero-sub { margin-top: 1.25rem; max-width: 36rem; color: var(--cor-texto-suave); font-size: 1.08rem; }
+.hero-acoes { display: flex; flex-direction: column; gap: .75rem; margin-top: 2rem; }
+
+/* Placa de mesa: retrato, nome e os dados, como a placa ao lado do martelo */
+.placa {
+    position: relative; isolation: isolate; padding: 1.35rem 1.35rem 1.1rem;
+    background: linear-gradient(160deg, rgba(42, 31, 21, .94), rgba(33, 24, 15, .94) 55%, rgba(27, 19, 13, .96));
+    border: 1px solid var(--cor-linha); border-radius: var(--raio);
+    box-shadow: 0 30px 60px -30px #000;
+}
+.placa::before { /* fio dourado interno, que se desenha na entrada */
+    content: ""; position: absolute; inset: .5rem; z-index: -1;
+    border: 1px solid var(--cor-marca); border-radius: 2px; pointer-events: none;
+    clip-path: inset(0 calc(var(--fio, 0) * 1%) calc(var(--fio, 0) * 1%) 0);
+}
+.placa-topo { display: flex; align-items: center; gap: 1rem; }
+.placa-retrato {
+    width: 4.75rem; height: 4.75rem; flex: none; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--cor-marca); outline: 1px solid var(--cor-linha); outline-offset: 3px;
+}
+.placa-quem { flex: 1; min-width: 0; }
+.placa-nome { font-family: var(--font-titulo); font-size: 1.7rem; font-weight: 600; line-height: 1.05; }
+.placa-cargo { margin-top: .2rem; font-size: .88rem; letter-spacing: .1em; color: var(--cor-marca); }
+.placa-selo { align-self: flex-start; height: 2.3rem; }
+.placa-dados { margin-top: 1.1rem; border-top: 1px solid var(--cor-linha); }
+.placa-dados div { display: grid; gap: .05rem; padding: .6rem 0; border-bottom: 1px solid var(--cor-linha); }
+.placa-dados div:last-child { border-bottom: 0; }
+.placa-dados dt { font-size: .76rem; color: var(--cor-texto-suave); }
+.placa-dados dd { font-size: .96rem; }
+
+/* Enquanto o JS da capa não assume (só com movimento liberado), o conteúdo fica escondido atrás da cortina */
+.mov:not(.mov-pronto) .hero-cortina { opacity: 1; }
+.mov:not(.mov-pronto) :is(.hero h1, .hero-sub, .hero-acoes, .placa, .whats-fixo) { visibility: hidden; }
+
+/* Janela: foto de ambiente numa moldura com fio de latão; ao entrar, abre de baixo para cima e o fio se desenha;
+   ao rolar, a foto anda dentro da moldura (as fotos são de banco de imagens, só clima, não o escritório dela) */
+.janela {
+    position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 16 / 10;
+    background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio);
+    box-shadow: 0 30px 60px -34px #000;
+}
+.janela img { position: absolute; left: 0; top: -7%; width: 100%; height: 114%; max-width: none; object-fit: cover; }
+.janela::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, rgba(22, 16, 12, .55), transparent 55%); }
+.janela::after {
+    content: ""; position: absolute; inset: .5rem; z-index: 2; pointer-events: none;
+    border: 1px solid rgba(201, 161, 91, .55); border-radius: 2px;
+    clip-path: inset(0 calc(var(--fio, 0) * 1%) calc(var(--fio, 0) * 1%) 0);
+}
+.janela-areas { margin-bottom: 2.25rem; }
+.janela-como { margin-bottom: .5rem; }
+.janela-sobre { aspect-ratio: 16 / 9; }
+
+/* Mapa do Contato: o Google Maps em tons de marrom (filtro no iframe), na mesma moldura com fio de latão */
+.mapa { display: grid; gap: .75rem; }
+.mapa-moldura {
+    position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 3;
+    background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio);
+    box-shadow: 0 30px 60px -34px #000;
+}
+.mapa-moldura iframe {
+    position: absolute; inset: 0; width: 100%; height: 100%; border: 0;
+    filter: grayscale(1) invert(.92) sepia(.55) saturate(1.5) hue-rotate(-8deg) brightness(.92) contrast(.92);
+}
+.mapa-moldura::after {
+    content: ""; position: absolute; inset: .5rem; z-index: 2; pointer-events: none;
+    border: 1px solid rgba(201, 161, 91, .55); border-radius: 2px;
+    clip-path: inset(0 calc(var(--fio, 0) * 1%) calc(var(--fio, 0) * 1%) 0);
+}
+.mapa-aviso {
+    position: absolute; z-index: 3; right: 1rem; top: 1rem; pointer-events: none; /* à direita: o Google põe o cartão do lugar à esquerda */
+    background: rgba(22, 16, 12, .85);
+}
+.mapa figcaption { display: grid; gap: .35rem; font-size: .88rem; color: var(--cor-texto-suave); }
+.mapa figcaption a { justify-self: start; color: var(--cor-marca-clara); font-weight: 600; text-underline-offset: .2em; }
+
+/* Seções */
+.secao { padding: 4rem 0; }
+.secao-superficie {
+    background: radial-gradient(48rem 26rem at 88% 0%, rgba(201, 161, 91, .07), transparent 70%), var(--cor-superficie);
+    border-block: 1px solid var(--cor-linha);
+}
+/* fio de latão sob cada título de seção (o JS desenha da esquerda para a direita) */
+.secao h2::after {
+    content: ""; display: block; width: 3.5rem; height: 1px; margin-top: .9rem; background: var(--cor-marca);
+    transform: scaleX(var(--risco, 1)); transform-origin: left;
+}
+.secao h2 { margin-bottom: 1.25rem; }
+.secao-intro { max-width: 38rem; color: var(--cor-texto-suave); margin-bottom: 2.25rem; }
+.secao-lema { max-width: 30rem; margin-bottom: .6rem; font: 500 clamp(1.45rem, 4.6vw, 1.85rem)/1.25 var(--font-titulo); color: var(--cor-marca-clara); }
+
+/* Áreas: o índice de um livro (nome, pontilhado e capítulo em algarismo romano) */
+.indice { border-top: 1px solid var(--cor-linha); }
+.indice > li { padding: 1.5rem 0; border-bottom: 1px solid var(--cor-linha); }
+.indice-linha { display: flex; align-items: baseline; gap: .75rem; font-size: clamp(1.55rem, 5.5vw, 2.1rem); font-weight: 600; }
+.indice-linha::after {
+    content: ""; order: 1; flex: 1; min-width: 1.5rem; border-bottom: 2px dotted var(--cor-linha);
+    transform: translateY(-.25em) scaleX(var(--traco, 1)); transform-origin: left;
+    transition: border-color .35s var(--ease);
+}
+.indice-nome { order: 0; }
+.indice-num { order: 2; font-weight: 500; color: var(--cor-marca); transition: color .35s var(--ease), translate .45s var(--ease); }
+.indice-nome { transition: color .35s var(--ease); }
+.indice p { margin-top: .5rem; max-width: 40rem; color: var(--cor-texto-suave); }
+.beneficios { display: grid; gap: .45rem; margin-top: .9rem; }
+.beneficios li { position: relative; padding-left: 1.2rem; }
+.beneficios li::before { content: ""; position: absolute; left: 0; top: .72em; width: .5rem; height: 1px; background: var(--cor-marca); }
+
+/* Como funciona: sequência real, por isso numerada */
+/* Cada passo é um card; no computador, com o mouse em cima, ele sobe, inclina na direção do cursor
+   e um brilho de latão segue o mouse (o JS só mexe nas variáveis --rx, --ry, --mx, --my) */
+@property --brilho { syntax: "<number>"; inherits: false; initial-value: 0; }
+.passos { display: grid; gap: 1.5rem; margin-top: 2rem; counter-reset: passo; }
+.passos li {
+    position: relative; padding: 1.4rem 1.25rem 1.5rem 4.6rem;
+    background:
+        radial-gradient(20rem circle at var(--mx, 50%) var(--my, 0%), rgba(221, 187, 124, calc(var(--brilho) * .16)), transparent 65%),
+        linear-gradient(160deg, #30241A, #1F1710); /* opaco: a linha que vem do card anterior passa por baixo */
+    border: 1px solid var(--cor-linha); border-radius: 6px;
+    box-shadow: 0 30px 46px -30px #000, inset 0 1px 0 rgba(221, 187, 124, .1);
+    transform: perspective(900px) translateY(var(--sobe, 0px)) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .5s var(--ease), border-color .4s var(--ease), box-shadow .5s var(--ease), --brilho .4s var(--ease);
+}
+/* celular: a linha liga o círculo de um card ao card seguinte (passa por baixo dele) */
+.passos li:not(:last-child)::before, .passos li:not(:last-child)::after {
+    content: ""; position: absolute; left: 2.45rem; top: 4.1rem; bottom: -1.5rem; width: 1px; background: var(--cor-linha);
+}
+.passos li:not(:last-child)::after { background: var(--cor-marca); transform: scaleY(var(--traco, 1)); transform-origin: top; }
+.passo-num {
+    position: absolute; left: 1.25rem; top: 1.3rem; z-index: 1; width: 2.4rem; height: 2.4rem;
+    display: grid; place-items: center; border: 1px solid var(--cor-marca); border-radius: 50%;
+    font: 600 1.35rem/1 var(--font-titulo); color: var(--cor-marca); font-variant-numeric: lining-nums;
+    background: #2C2117;
+}
+.passos h3 { font-size: 1.6rem; margin-bottom: .35rem; }
+.passos p { color: var(--cor-texto-suave); }
+
+/* Sobre: o logo dela em tamanho de parede, só o contorno, ao fundo */
+#sobre { position: relative; isolation: isolate; overflow: hidden; }
+.sobre-marca {
+    --l: clamp(17rem, 78vw, 30rem);
+    position: absolute; z-index: -1; right: -14%; top: 0; bottom: 0; margin: auto 0;
+    width: var(--l); height: calc(var(--l) * .72); pointer-events: none;
+    background: rgba(226, 186, 136, .3);
+    -webkit-mask: url(img/logo-contorno-900.webp) center / contain no-repeat; mask: url(img/logo-contorno-900.webp) center / contain no-repeat;
+}
+.sobre-texto { display: grid; gap: 1.1rem; max-width: 40rem; margin-top: 1rem; }
+.pendente { padding: .85rem 1rem; border: 1px dashed var(--cor-linha); border-radius: var(--raio); color: var(--cor-texto-suave); }
+.destaque { position: relative; max-width: 40rem; margin-top: 2.25rem; padding: .25rem 0 .25rem 1.5rem; border-left: 2px solid var(--cor-marca); }
+.destaque::before { /* aspas grandes de latão, atrás da frase */
+    content: "\201C"; position: absolute; left: .9rem; top: -1.6rem; z-index: -1;
+    font: 600 6rem/1 var(--font-titulo); color: var(--cor-marca); opacity: calc(.22 * var(--aspas, 1)); pointer-events: none;
+}
+.destaque p { font: 500 clamp(1.7rem, 5.5vw, 2.2rem)/1.2 var(--font-titulo); color: var(--cor-texto); }
+.destaque figcaption { margin-top: .75rem; font-size: .85rem; letter-spacing: .1em; color: var(--cor-marca); }
+
+/* Instagram: postagens dela como papéis sobre a mesa, levemente tortos; cada uma abre o post */
+.secao-insta { border-top: 1px solid var(--cor-linha); }
+.insta-inner { display: grid; gap: 2rem; }
+.insta-perfil svg { width: 1.15rem; height: 1.15rem; }
+.posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.posts li:nth-child(odd) { --giro: -1.5deg; }
+.posts li:nth-child(even) { --giro: 1.5deg; margin-top: 1.5rem; }
+.post {
+    position: relative; display: block; overflow: hidden; text-decoration: none;
+    background: var(--cor-superficie); border: 1px solid var(--cor-linha); border-radius: var(--raio);
+    box-shadow: 0 26px 40px -26px #000;
+    transform: rotate(var(--giro, 0deg));
+    transition: transform .5s var(--ease), border-color .3s var(--ease), box-shadow .5s var(--ease);
+}
+.post img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 100%; }
+.post-selo {
+    position: absolute; top: .4rem; right: .4rem; display: grid; place-items: center;
+    width: 1.6rem; height: 1.6rem; border-radius: 50%; background: rgba(22, 16, 12, .78); color: var(--cor-marca-clara);
+}
+.post-selo svg { width: .9rem; height: .9rem; }
+.post-ver {
+    position: absolute; inset: auto 0 0; padding: 2.75rem 1rem .9rem;
+    background: linear-gradient(transparent, rgba(22, 16, 12, .94) 70%);
+    font-size: .9rem; font-weight: 600; color: var(--cor-marca-clara);
+    opacity: 0; transform: translateY(.5rem); transition: opacity .35s var(--ease), transform .35s var(--ease);
+}
+.post:focus-visible { transform: none; border-color: var(--cor-marca); }
+.post:focus-visible .post-ver { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+    .post:hover { transform: translateY(-6px); border-color: var(--cor-marca); box-shadow: 0 34px 50px -26px #000; }
+    .post:hover .post-ver { opacity: 1; transform: none; }
+}
+
+/* Contato */
+.contato-inner { display: grid; gap: 2.5rem; }
+.contato-texto .btn { margin-top: -.25rem; }
+.contato-dados { border-top: 1px solid var(--cor-linha); }
+.contato-dados div { display: grid; gap: .1rem; padding: .9rem 0; border-bottom: 1px solid var(--cor-linha); }
+.contato-dados dt { font-size: .8rem; color: var(--cor-texto-suave); }
+.contato-dados dd { font-size: 1.05rem; }
+.contato-dados a { color: var(--cor-marca-clara); text-underline-offset: .2em; }
+
+/* Rodapé */
+.rodape { padding: 2.75rem 0 2rem; font-size: .88rem; color: var(--cor-texto-suave); }
+.rodape .container { display: grid; gap: 1rem; }
+.rodape-marca { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; color: var(--cor-texto); }
+.rodape-marca .logo { height: 2.3rem; }
+.rodape-previa { padding-top: 1rem; border-top: 1px solid var(--cor-linha); font-size: .82rem; }
+
+/* WhatsApp: botão redondo sempre no canto inferior direito; no computador a etiqueta abre ao passar o mouse */
+.whats-fixo {
+    position: fixed; z-index: 25; right: 1rem; bottom: max(1rem, env(safe-area-inset-bottom));
+    display: flex; align-items: center; border-radius: 99px;
+    background: var(--cor-acento); color: var(--cor-sobre-acento); font-weight: 600; text-decoration: none;
+    box-shadow: 0 0 0 4px rgba(22, 16, 12, .45), 0 16px 32px -10px #000;
+    transition: background-color .25s var(--ease);
+}
+.whats-fixo::before { /* anel que pulsa de vez em quando */
+    content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid var(--cor-marca-clara);
+    opacity: 0; pointer-events: none; animation: whats-pulso 7s 3s var(--ease) infinite;
+}
+@keyframes whats-pulso {
+    0% { transform: scale(1); opacity: .8; }
+    20%, 100% { transform: scale(1.6); opacity: 0; }
+}
+.whats-icone { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; flex: none; }
+.whats-icone svg { width: 1.7rem; height: 1.7rem; }
+.whats-rotulo {
+    max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0;
+    transition: max-width .5s var(--ease), padding .5s var(--ease), opacity .3s var(--ease);
+}
+.whats-fixo:focus-visible .whats-rotulo { max-width: 14rem; padding-left: 1.4rem; opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+    .whats-fixo:hover { background: var(--cor-marca-clara); }
+    .whats-fixo:hover .whats-rotulo { max-width: 14rem; padding-left: 1.4rem; opacity: 1; }
+    .whats-fixo:hover::before { animation: none; }
+    .marca:hover .logo { background-position: 0 0; transition: background-position 1.1s var(--ease); }
+    .passos li:hover { --sobe: -8px; box-shadow: 0 40px 60px -30px #000, inset 0 1px 0 rgba(221, 187, 124, .18); --brilho: 1; border-color: rgba(201, 161, 91, .55); }
+    /* índice: o pontilhado fica dourado e o capítulo se aproxima */
+    .indice > li:hover .indice-linha::after { border-bottom-color: var(--cor-marca); }
+    .indice > li:hover .indice-nome { color: var(--cor-marca-clara); }
+    .indice > li:hover .indice-num { color: var(--cor-marca-clara); translate: -.3em 0; } /* translate, não transform: o transform é do GSAP */
+}
+
+@media (min-width: 560px) {
+    .hero-acoes { flex-direction: row; flex-wrap: wrap; }
+    .placa { max-width: 26rem; }
+    .beneficios { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
+}
+
+@media (min-width: 720px) {
+    .topo .topo-whats { display: inline-flex; min-height: 2.75rem; padding: .5rem 1.1rem; font-size: .95rem; }
+    .faixa-previa { font-size: .85rem; }
+    :root { --faixa: 2.5rem; }
+    .container { padding: 0 2rem; }
+    .secao { padding: 5.5rem 0; }
+    .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+    .passos li { padding: 2rem 1.6rem 1.9rem; }
+    /* no computador a linha corre por cima de cada passo, em vez de ligar os círculos */
+    .passos li::before, .passos li::after, .passos li:not(:last-child)::before, .passos li:not(:last-child)::after {
+        content: ""; position: absolute; left: 1.6rem; right: 1.6rem; top: -1px; bottom: auto; width: auto; height: 1px; background: var(--cor-linha);
+    }
+    .passos li::after, .passos li:not(:last-child)::after { background: var(--cor-marca); transform: scaleX(var(--traco, 1)); transform-origin: left; }
+    .passo-num { position: static; margin-bottom: 1.1rem; background: none; }
+    .sobre-marca { --l: clamp(26rem, 38vw, 36rem); right: 2%; }
+    .whats-fixo { right: 1.75rem; bottom: 1.75rem; }
+    .contato-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 2.5rem 4rem; }
+    .contato-texto { grid-column: 1; grid-row: 1; }
+    .mapa { grid-column: 1; grid-row: 2; }
+    .contato-dados { grid-column: 2; grid-row: 1 / 3; }
+}
+
+@media (min-width: 960px) {
+    .topo-nav { display: flex; gap: 2rem; font-size: .95rem; }
+    .topo-nav a { text-decoration: none; color: var(--cor-texto-suave); transition: color .25s var(--ease); }
+    .hero { display: flex; align-items: center; min-height: max(38rem, calc(100svh - 7.5rem)); padding: 4rem 0; }
+    .hero-midia { inset: 0; height: auto; }
+    /* a foto fica nos ~70% da direita e some pela esquerda: o martelo nunca cai atrás do título */
+    .hero-foto { left: 30%; width: 74%; object-position: 50% 40%;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%); mask-image: linear-gradient(90deg, transparent, #000 32%); }
+    .hero-veu { background:
+        linear-gradient(90deg, rgba(22, 16, 12, .9) 0%, rgba(22, 16, 12, .55) 40%, rgba(22, 16, 12, .08) 70%, rgba(22, 16, 12, .3) 100%),
+        linear-gradient(to bottom, rgba(22, 16, 12, .45), transparent 30%, transparent 72%, var(--cor-fundo)); }
+    .hero-inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: center; gap: 2rem 4rem; width: 100%; }
+    .hero-texto { grid-row: 1 / 3; }
+    .placa { grid-column: 2; grid-row: 2; justify-self: end; width: min(100%, 24rem); }
+    .sobre-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: auto 1fr; column-gap: 4rem; }
+    .sobre-texto { grid-column: 2; grid-row: 1 / 3; align-content: start; }
+    .destaque { grid-column: 1; grid-row: 2; align-self: start; margin-top: 2.5rem; }
+    .sobre-texto { margin-top: .4rem; }
+    /* Áreas: a estátua fica parada à esquerda (sticky) enquanto o índice passa à direita */
+    .areas-inner { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); grid-template-rows: auto 1fr; column-gap: 4.5rem; }
+    .areas-topo { grid-column: 2; grid-row: 1; }
+    .janela-areas { grid-column: 1; grid-row: 1 / 3; align-self: start; position: sticky; top: calc(var(--faixa) + 1.5rem); aspect-ratio: 3 / 4; margin: 0; }
+    .indice { grid-column: 2; grid-row: 2; }
+    /* Como funciona: texto e foto lado a lado, cards embaixo */
+    .como-topo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 4rem; }
+    .como-topo .secao-intro { margin-bottom: 0; }
+    .janela-como { margin: 0; }
+    .passos { margin-top: 3rem; }
+    /* Contato: a luminária acesa à esquerda, texto e dados à direita */
+    .contato-inner { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); align-items: center; row-gap: 2rem; }
+    .mapa { grid-column: 1; grid-row: 1 / 3; }
+    .mapa-moldura { aspect-ratio: 4 / 5; }
+    .contato-texto { grid-column: 2; grid-row: 1; align-self: end; }
+    .contato-dados { grid-column: 2; grid-row: 2; align-self: start; }
+    .insta-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: 4rem; }
+    .posts { width: min(100%, 34rem); justify-self: end; gap: 1.75rem; }
+    .posts li:nth-child(even) { margin-top: 3.5rem; }
+    .post-selo { top: .6rem; right: .6rem; width: 2rem; height: 2rem; }
+    .post-selo svg { width: 1.05rem; height: 1.05rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .topo-nav a, .whats-fixo, .whats-rotulo, .post, .post-ver, .indice-linha::after, .indice-num, .indice-nome { transition: none; }
+    .whats-fixo::before { animation: none; }
+    .passos li { transition: none; }
+}

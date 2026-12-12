@@ -10,7 +10,7 @@ Também remove dependência de terceiro em runtime — se o CDN cair, o site nã
 |---|---|---|
 | gsap.min.js | 3.15.0 | GSAP Standard "no charge" — https://gsap.com/standard-license |
 | ScrollTrigger.min.js | 3.15.0 | idem (plugins gratuitos desde a aquisição pela Webflow) |
-| SplitText.min.js | 3.15.0 | idem (usado só na página /gamer/) |
+| SplitText.min.js | 3.15.0 | idem (usado na página /gamer/ e nas prévias de /previa/) |
 | lenis.min.js | 1.3.26 | MIT — https://github.com/darkroomengineering/lenis |
 
 Para atualizar, baixe a nova versão, rode a suíte de testes e suba o `?v=` em index.html.
