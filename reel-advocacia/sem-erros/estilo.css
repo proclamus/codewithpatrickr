@@ -1,0 +1,118 @@
+/* Protótipo SEM ERROS: sóbrio e institucional. Escuro e dourado no topo, claro e organizado no resto.
+   O layout vem do ../comum/base.css; aqui só pele e as entradas leves. */
+
+:root {
+  --fundo: #F2F1EE;
+  --superficie: #FFFFFF;
+  --escuro: #121110;
+  --texto: #161514;
+  --suave: #57534D;
+  --linha: #DCD8D0;
+  --claro: #EDEBE6;
+  --claro-suave: #ADA89F;
+  --marca: #C9A35A;     /* dourado: só sobre o escuro ou em fios */
+  --marca-escura: #7A5F2C; /* dourado legível sobre o claro (5,6:1) */
+  --raio: 4px;
+  --fonte-titulo: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --fonte-corpo: "Figtree", system-ui, sans-serif;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+
+:focus-visible { outline: 2px solid var(--marca); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 400; letter-spacing: -.005em; }
+h3 { font-family: var(--fonte-corpo); font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
+
+/* ------------------------------------------------ botões */
+.btn { transition: background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease); }
+.btn-principal { background: var(--marca); color: var(--escuro); }
+.btn-contorno { border: 1px solid rgba(201, 163, 90, .7); color: var(--claro); }
+.btn-topo { border: 1px solid rgba(201, 163, 90, .7); color: var(--claro); }
+.ponto .btn-principal { background: var(--escuro); color: var(--claro); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); }
+  .btn-principal:hover { background: #D8B672; }
+  .ponto .btn-principal:hover { background: #2A2826; }
+  .btn-contorno:hover, .btn-topo:hover { border-color: var(--marca); color: #fff; }
+  .topo-nav a { transition: color .2s; }
+  .topo-nav a:hover { color: var(--marca); }
+}
+
+/* ------------------------------------------------ topo */
+.topo { background: var(--escuro); color: var(--claro); border-bottom: 1px solid #2A2826; }
+.marca-nome { font-size: 1.75rem; }
+.marca small { color: var(--claro-suave); }
+.topo-nav a { color: var(--claro-suave); }
+
+/* ------------------------------------------------ capa */
+.capa { background: var(--escuro); color: var(--claro); }
+.capa-midia img { object-position: 60% 50%; }
+.capa-veu { background: linear-gradient(to top, var(--escuro) 4%, rgba(18, 17, 16, .55) 50%, rgba(18, 17, 16, .4)); }
+.capa h1 { color: #fff; }
+.capa-sub { color: #D6D2CB; }
+@media (min-width: 900px) {
+  .capa-veu { background: linear-gradient(90deg, rgba(18, 17, 16, .92) 25%, rgba(18, 17, 16, .35) 70%, rgba(18, 17, 16, .2)); }
+}
+
+/* ------------------------------------------------ faixa: lista estática */
+.faixa { background: var(--escuro); color: var(--claro-suave); border-top: 1px solid #2A2826; }
+.faixa ul { flex-wrap: wrap; justify-content: center; gap: .4rem 1.75rem; padding: 1.1rem 1.25rem; white-space: normal; font-size: .9rem; }
+.faixa li { position: relative; }
+.faixa li + li::before { content: ""; position: absolute; left: -1rem; top: 50%; width: 4px; height: 4px; border-radius: 50%; background: var(--marca); transform: translateY(-50%); }
+
+/* ------------------------------------------------ pontos */
+.ponto:nth-of-type(even) { background: var(--superficie); border-block: 1px solid var(--linha); }
+.marcador { background: var(--superficie); color: var(--suave); border: 1px solid var(--linha); }
+.ponto:nth-of-type(even) .marcador { background: var(--fundo); }
+
+.ponto-foto { box-shadow: 0 24px 50px -32px rgba(18, 17, 16, .55); }
+.ponto-foto img { transition: transform 1.2s var(--ease); }
+@media (hover: hover) and (pointer: fine) { .ponto-foto:hover img { transform: scale(1.02); } }
+
+.ponto-rotulo { display: flex; align-items: center; gap: .7rem; color: var(--marca-escura); letter-spacing: .06em; }
+.ponto-rotulo::before { content: ""; width: 2rem; height: 1px; background: var(--marca); }
+.ponto h2 { font-size: clamp(2.3rem, 7.5vw, 3.6rem); color: var(--texto); }
+.ponto-intro { color: var(--suave); }
+
+/* ---------- PONTO 1: áreas + como funciona */
+.areas { margin-top: 1.5rem; border-top: 1px solid var(--linha); }
+.areas li { padding: .85rem 0; border-bottom: 1px solid var(--linha); }
+.areas p { color: var(--suave); font-size: .98rem; }
+.como { margin-top: 1.6rem; }
+.passos { display: grid; gap: .7rem; margin-top: .8rem; counter-reset: passo; }
+.passos li { display: flex; align-items: baseline; gap: .8rem; color: var(--suave); }
+.passo-num {
+  flex: none; display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%;
+  border: 1px solid var(--marca); color: var(--marca-escura); font-weight: 600; font-size: .9rem; transform: translateY(-.1rem);
+}
+
+/* ---------- PONTO 2: convite para contato */
+.dados, .fatos { margin-top: 1.6rem; border-top: 1px solid var(--linha); }
+.dados div, .fatos div { display: grid; gap: .1rem; padding: .85rem 0; border-bottom: 1px solid var(--linha); }
+.dados dt, .fatos dt { font-size: .82rem; color: var(--suave); }
+.dados dd, .fatos dd { font-weight: 500; }
+#ponto-2 .btn { margin-top: 1.75rem; }
+@media (min-width: 600px) {
+  .dados div, .fatos div { grid-template-columns: 10rem 1fr; gap: 1.5rem; }
+}
+
+/* ---------- PONTO 3: apresentação objetiva */
+.fatos dd { font-weight: 400; }
+
+/* ------------------------------------------------ rodapé */
+.rodape { background: var(--escuro); color: var(--claro-suave); }
+.rodape-marca { color: var(--claro); }
+.rodape-nota { font-size: .85rem; }
+
+/* ------------------------------------------------ entradas leves: fade + 14 px */
+.mov [data-titulo], .mov [data-revelar]:not([data-revelar="grupo"]), .mov [data-revelar="grupo"] > * {
+  transform: translateY(14px);
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+}
+.mov .visivel[data-titulo], .mov .visivel[data-revelar], .mov [data-revelar="grupo"].visivel > * { opacity: 1; transform: none; }
+.mov [data-revelar="grupo"].visivel > :nth-child(2) { transition-delay: .08s; }
+.mov [data-revelar="grupo"].visivel > :nth-child(3) { transition-delay: .16s; }
+.mov [data-revelar="grupo"].visivel > :nth-child(4) { transition-delay: .24s; }
+.mov .ponto-foto img { opacity: 0; transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
+.mov .ponto-foto.visivel img { opacity: 1; }
+.mov .capa-midia img { opacity: 0; transform: scale(1.03); transition: opacity 1.4s var(--ease), transform 2.4s var(--ease); }
+.mov .capa-midia.visivel img { opacity: 1; transform: none; }

@@ -1,0 +1,13 @@
+{
+  "name": "reel-advocacia",
+  "private": true,
+  "description": "Dois protótipos fictícios de site de advocacia (com erros / sem erros) para gravação de reel. Sem dependências.",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node fonte/servidor.mjs",
+    "build": "node fonte/montar.mjs"
+  }
+}

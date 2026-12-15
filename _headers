@@ -22,6 +22,11 @@
   X-Robots-Tag: noindex, nofollow, noarchive
   ! Content-Security-Policy
 
+# Protótipos fictícios do reel de advocacia (com erros / sem erros): só para gravar, fora do Google.
+# Não ficam bloqueados no robots.txt de propósito: o buscador precisa abrir a página para ler o noindex.
+/reel-advocacia/*
+  X-Robots-Tag: noindex, nofollow
+
 # Cópias que não devem ir para o Google: o endereço *.pages.dev e o www
 https://:project.pages.dev/*
   X-Robots-Tag: noindex

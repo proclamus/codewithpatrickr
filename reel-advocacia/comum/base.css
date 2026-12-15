@@ -1,0 +1,140 @@
+/* base.css — layout comum aos dois protótipos (mesma estrutura, mesmas posições).
+   Cada versão define as cores, as fontes e os efeitos no próprio estilo.css.
+   Base no celular (gravação 9:16); @media (min-width) amplia para o desktop. */
+
+:root {
+  --topo-h: 4.25rem;
+  --aviso-h: 2.6rem;
+  --container: 74rem;
+  --raio: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--topo-h) + 1rem); }
+body {
+  background: var(--fundo); color: var(--texto);
+  font: 400 1.0625rem/1.6 var(--fonte-corpo);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding-bottom: var(--aviso-h); /* o fim do rodapé não fica atrás do aviso fixo */
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+ul, ol { list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3 { font-family: var(--fonte-titulo); line-height: 1.05; }
+table { border-collapse: collapse; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 1.25rem; }
+
+.pular { position: absolute; left: 1rem; top: -4rem; z-index: 100; padding: .6rem 1rem; background: #fff; color: #000; }
+.pular:focus { top: 1rem; }
+
+/* ------------------------------------------------ botões */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.1rem; padding: .75rem 1.4rem; border-radius: var(--raio);
+  font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; text-align: center;
+}
+
+/* ------------------------------------------------ topo */
+.topo { position: sticky; top: 0; z-index: 40; }
+.topo-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--topo-h); }
+.marca { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
+.marca-nome { font-family: var(--fonte-titulo); font-size: 1.6rem; }
+.marca small { margin-top: .2rem; font-size: .72rem; letter-spacing: .14em; }
+.topo-nav { display: none; }
+.btn-topo { min-height: 2.6rem; padding: .5rem 1rem; font-size: .92rem; }
+@media (min-width: 900px) {
+  .topo-nav { display: flex; gap: 2rem; font-size: .95rem; }
+  .topo-nav a { text-decoration: none; }
+}
+
+/* ------------------------------------------------ capa */
+.capa {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: calc(100svh - var(--topo-h) - var(--aviso-h));
+  display: flex; align-items: flex-end; padding: 7rem 0 3.5rem;
+}
+.capa-midia { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.capa-midia img { width: 100%; height: 100%; object-fit: cover; }
+.capa-veu { position: absolute; inset: 0; pointer-events: none; }
+.capa h1 { font-size: clamp(2.5rem, 10vw, 5.2rem); max-width: 15ch; }
+.capa-sub { max-width: 34rem; margin-top: 1.25rem; font-size: 1.1rem; }
+.capa-acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
+@media (min-width: 900px) {
+  .capa { align-items: center; padding: 6rem 0; }
+}
+
+/* ------------------------------------------------ faixa de áreas */
+.faixa { display: flex; overflow: hidden; }
+.faixa ul { display: flex; flex-shrink: 0; align-items: center; gap: 2.5rem; padding: 1rem 2.5rem 1rem 0; min-width: 100%; white-space: nowrap; }
+
+/* ------------------------------------------------ pontos: um por tela, para gravar um de cada vez */
+.ponto {
+  position: relative; display: flex; align-items: center;
+  min-height: calc(100svh - var(--aviso-h));
+  padding: 3.75rem 0 2.75rem;
+}
+.ponto-grade { display: grid; gap: 1.75rem; align-items: center; }
+.ponto-foto { position: relative; overflow: hidden; aspect-ratio: 2 / 1; border-radius: var(--raio); }
+.ponto-foto img { width: 100%; height: 100%; object-fit: cover; }
+#ponto-1 .ponto-foto img { object-position: 50% 62%; }
+#ponto-3 .ponto-foto img { object-position: 50% 48%; }
+.ponto-rotulo { font-size: .85rem; font-weight: 600; }
+.ponto h2 { margin-top: .6rem; font-size: clamp(2.2rem, 8vw, 4rem); }
+.ponto-intro { margin-top: 1rem; max-width: 36rem; }
+@media (min-width: 900px) {
+  .ponto { padding: 4.5rem 0 4rem; }
+  .ponto-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 4.5rem; }
+  #ponto-1 .ponto-foto img, #ponto-3 .ponto-foto img { object-position: 50% 50%; }
+  .ponto-foto { aspect-ratio: 4 / 5; max-height: 76vh; }
+  .ponto--inverso .ponto-foto { order: 2; }
+}
+
+/* Marcador do ponto: some com ?limpo no endereço */
+.marcador {
+  position: absolute; top: 1rem; right: 1.25rem; z-index: 3;
+  padding: .3rem .75rem; border-radius: 99px;
+  font: 600 .75rem/1.3 var(--fonte-corpo); letter-spacing: .04em;
+}
+.limpo .marcador { display: none; }
+
+/* ------------------------------------------------ rodapé */
+.rodape { position: relative; isolation: isolate; overflow: hidden; padding: 7rem 0 2.5rem; font-size: .92rem; }
+.rodape-midia { position: absolute; inset: 0; z-index: -1; }
+.rodape-midia img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+.rodape-midia::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .9) 30%, rgba(0, 0, 0, .35)); }
+.rodape-inner { display: grid; gap: .4rem; }
+.rodape-marca { font-family: var(--fonte-titulo); font-size: 1.4rem; }
+
+/* ------------------------------------------------ aviso fixo (igual nas duas versões) */
+.aviso-fixo {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  display: flex; align-items: center; justify-content: center;
+  height: var(--aviso-h); padding: 0 1rem;
+  background: #000; color: #fff; border-top: 1px solid #333;
+  font: 600 .95rem/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: .02em; text-align: center;
+}
+
+/* ------------------------------------------------ aviso do botão de contato */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--aviso-h) + 1rem); z-index: 95;
+  padding: .7rem 1.1rem; border-radius: 6px; background: #fff; color: #111;
+  font: 500 .92rem/1.3 system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  opacity: 0; transform: translate(-50%, 10px); pointer-events: none; transition: opacity .25s, transform .25s;
+}
+.toast.visivel { opacity: 1; transform: translate(-50%, 0); }
+
+/* ------------------------------------------------ estado inicial das entradas
+   Só com html.mov (JS ativo e sem "reduzir movimento"). Sem isso tudo aparece. */
+.mov [data-titulo], .mov [data-revelar] { opacity: 0; }
+.mov [data-revelar="grupo"] { opacity: 1; }
+.mov [data-revelar="grupo"] > * { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

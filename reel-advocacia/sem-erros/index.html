@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!-- GERADO por fonte/montar.mjs a partir de fonte/conteudo.mjs. Não edite aqui: edite o conteúdo e rode npm run build. -->
+<html lang="pt-BR" class="v-sem-erros">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Protótipo para vídeo: fora do Google (o mesmo vai no header X-Robots-Tag, ver _headers) -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ficta Advocacia · protótipo sem erros</title>
+  <meta name="description" content="Protótipo fictício de site de advocacia, feito para um vídeo. Escritório fictício · não sou advogado.">
+  <meta name="theme-color" content="#121110">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comum/base.css?v=069ac867">
+  <link rel="stylesheet" href="estilo.css?v=92dd1a2d">
+  <link rel="preload" as="image" href="../assets/img/capa.jpg" fetchpriority="high">
+  <script src="../comum/portao.js?v=9aa057f7"></script>
+  <script src="efeitos.js?v=b958ed2e" defer></script>
+  <script src="../comum/comum.js?v=5affa730" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="container topo-inner">
+      <a class="marca" href="#inicio" aria-label="Ficta Advocacia, voltar ao início">
+        <span class="marca-nome">Ficta</span>
+        <small>Advocacia</small>
+      </a>
+      <nav class="topo-nav" aria-label="Seções">
+        <a href="#ponto-1">Atuação</a>
+        <a href="#ponto-2">Contato</a>
+        <a href="#ponto-3">O escritório</a>
+      </nav>
+      <a class="btn btn-topo" href="#ponto-2" data-magnetico>Fale conosco</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ====== CAPA ====== -->
+    <section class="capa" id="inicio" aria-labelledby="capa-titulo">
+      <div class="capa-midia" aria-hidden="true">
+        <img src="../assets/img/capa.jpg" width="2000" height="1333" alt="" fetchpriority="high">
+        <span class="capa-veu"></span>
+      </div>
+      <div class="container capa-inner">
+        <h1 id="capa-titulo" data-titulo>Advocacia para as questões do seu dia a dia.</h1>
+        <p class="capa-sub" data-revelar>Direito do Consumidor, do Trabalho e de Família. Atendimento online ou presencial, com hora marcada.</p>
+        <div class="capa-acoes" data-revelar="grupo">
+          <a class="btn btn-principal" href="#ponto-2" data-magnetico>Fale conosco</a>
+          <a class="btn btn-contorno" href="#ponto-1">Áreas de atuação</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FAIXA ====== -->
+    <div class="faixa" aria-label="Áreas de atuação" data-faixa>
+      <ul>
+        <li>Direito do Consumidor</li>
+        <li>Direito do Trabalho</li>
+        <li>Direito de Família</li>
+        <li>Contratos</li>
+        <li>Juizados Especiais</li>
+        <li>Atendimento online</li>
+      </ul>
+    </div>
+
+    <!-- ====== PONTO 1 ====== -->
+    <section class="ponto" id="ponto-1" aria-labelledby="ponto-1-titulo">
+      <p class="marcador" aria-hidden="true">Ponto 1 de 3</p>
+      <div class="container ponto-grade">
+        <figure class="ponto-foto" aria-hidden="true" data-foto>
+          <img src="../assets/img/atuacao.jpg" width="801" height="1200" alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="ponto-texto">
+          <p class="ponto-rotulo" data-revelar>Atuação</p>
+          <h2 id="ponto-1-titulo" data-titulo>Áreas de atuação e como funciona o atendimento</h2>
+          <p class="ponto-intro" data-revelar>O escritório atende questões de Direito do Consumidor, do Trabalho e de Família.</p>
+            <ul class="areas" data-revelar="grupo">
+              <li>
+                <h3>Direito do Consumidor</h3>
+                <p>Cobrança indevida, produto com defeito e serviço não prestado.</p>
+              </li>
+              <li>
+                <h3>Direito do Trabalho</h3>
+                <p>Rescisão, verbas não pagas, horas extras e FGTS.</p>
+              </li>
+              <li>
+                <h3>Direito de Família</h3>
+                <p>Divórcio, pensão alimentícia e guarda.</p>
+              </li>
+            </ul>
+            <div class="como" data-revelar>
+              <h3>Como funciona o atendimento</h3>
+              <ol class="passos">
+                <li><span class="passo-num" aria-hidden="true">1</span>Você entra em contato e descreve a situação.</li>
+                <li><span class="passo-num" aria-hidden="true">2</span>Agendamos um horário, online ou presencial.</li>
+                <li><span class="passo-num" aria-hidden="true">3</span>Analisamos os documentos e explicamos os caminhos possíveis.</li>
+              </ol>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PONTO 2 ====== -->
+    <section class="ponto ponto--inverso" id="ponto-2" aria-labelledby="ponto-2-titulo">
+      <p class="marcador" aria-hidden="true">Ponto 2 de 3</p>
+      <div class="container ponto-grade">
+        <figure class="ponto-foto" aria-hidden="true" data-foto>
+          <img src="../assets/img/contato.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="ponto-texto">
+          <p class="ponto-rotulo" data-revelar>Contato</p>
+          <h2 id="ponto-2-titulo" data-titulo>Fale com o escritório</h2>
+          <p class="ponto-intro" data-revelar>Se quiser conversar sobre a sua situação, envie uma mensagem. Respondemos em horário comercial e combinamos um horário para o atendimento.</p>
+            <dl class="dados" data-revelar="grupo">
+              <div><dt>Atendimento</dt><dd>Online ou presencial, com hora marcada</dd></div>
+              <div><dt>Horário</dt><dd>Segunda a sexta, das 9h às 18h</dd></div>
+              <div><dt>Canais</dt><dd>WhatsApp e e-mail</dd></div>
+            </dl>
+            <div data-revelar>
+              <button class="btn btn-principal" type="button" data-aviso-contato>Entrar em contato</button>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PONTO 3 ====== -->
+    <section class="ponto" id="ponto-3" aria-labelledby="ponto-3-titulo">
+      <p class="marcador" aria-hidden="true">Ponto 3 de 3</p>
+      <div class="container ponto-grade">
+        <figure class="ponto-foto" aria-hidden="true" data-foto>
+          <img src="../assets/img/escritorio.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="ponto-texto">
+          <p class="ponto-rotulo" data-revelar>O escritório</p>
+          <h2 id="ponto-3-titulo" data-titulo>Sobre o escritório</h2>
+          <p class="ponto-intro" data-revelar>A Ficta Advocacia atua em Direito do Consumidor, do Trabalho e de Família, com atendimento individual e comunicação clara em cada etapa.</p>
+            <dl class="fatos" data-revelar="grupo">
+              <div><dt>Formação</dt><dd>Advogados graduados em Direito, com pós-graduação nas áreas em que o escritório atua.</dd></div>
+              <div><dt>Áreas</dt><dd>Direito do Consumidor, Direito do Trabalho e Direito de Família.</dd></div>
+              <div><dt>Forma de atuação</dt><dd>Atendimento com hora marcada, online ou presencial. Cada etapa do processo é explicada por escrito ao cliente.</dd></div>
+            </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-midia" aria-hidden="true">
+      <img src="../assets/img/rodape.jpg" width="1600" height="1066" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="container rodape-inner">
+      <p class="rodape-marca">Ficta Advocacia</p>
+      <p>Atendimento online ou presencial, com hora marcada.</p>
+      <p class="rodape-nota">Conteúdo de demonstração, criado para um vídeo sobre sites de advocacia.</p>
+    </div>
+  </footer>
+
+  <p class="aviso-fixo">Escritório fictício · não sou advogado</p>
+</body>
+</html>

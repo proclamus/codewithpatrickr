@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!-- GERADO por fonte/montar.mjs a partir de fonte/conteudo.mjs. Não edite aqui: edite o conteúdo e rode npm run build. -->
+<html lang="pt-BR" class="v-com-erros">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- Protótipo para vídeo: fora do Google (o mesmo vai no header X-Robots-Tag, ver _headers) -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ficta Advocacia · protótipo com erros</title>
+  <meta name="description" content="Protótipo fictício de site de advocacia, feito para um vídeo. Escritório fictício · não sou advogado.">
+  <meta name="theme-color" content="#0B0620">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../comum/base.css?v=069ac867">
+  <link rel="stylesheet" href="estilo.css?v=83d90066">
+  <link rel="preload" as="image" href="../assets/img/capa.jpg" fetchpriority="high">
+  <script src="../comum/portao.js?v=9aa057f7"></script>
+  <script src="/vendor/gsap.min.js?v=3.15.0" defer></script>
+  <script src="/vendor/ScrollTrigger.min.js?v=3.15.0" defer></script>
+  <script src="/vendor/SplitText.min.js?v=3.15.0" defer></script>
+  <script src="/vendor/lenis.min.js?v=1.3.26" defer></script>
+  <script src="efeitos.js?v=c2dc17ba" defer></script>
+  <script src="../comum/comum.js?v=5affa730" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="container topo-inner">
+      <a class="marca" href="#inicio" aria-label="Ficta Advocacia, voltar ao início">
+        <span class="marca-nome">Ficta</span>
+        <small>Advocacia</small>
+      </a>
+      <nav class="topo-nav" aria-label="Seções">
+        <a href="#ponto-1">Atuação</a>
+        <a href="#ponto-2">Contato</a>
+        <a href="#ponto-3">O escritório</a>
+      </nav>
+      <a class="btn btn-topo" href="#ponto-2" data-magnetico>Fale conosco</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ====== CAPA ====== -->
+    <section class="capa" id="inicio" aria-labelledby="capa-titulo">
+      <div class="capa-midia" aria-hidden="true">
+        <img src="../assets/img/capa.jpg" width="2000" height="1333" alt="" fetchpriority="high">
+        <span class="capa-veu"></span>
+      </div>
+      <div class="container capa-inner">
+        <h1 id="capa-titulo" data-titulo>Advocacia para as questões do seu dia a dia.</h1>
+        <p class="capa-sub" data-revelar>Direito do Consumidor, do Trabalho e de Família. Atendimento online ou presencial, com hora marcada.</p>
+        <div class="capa-acoes" data-revelar="grupo">
+          <a class="btn btn-principal" href="#ponto-2" data-magnetico>Fale conosco</a>
+          <a class="btn btn-contorno" href="#ponto-1">Áreas de atuação</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FAIXA ====== -->
+    <div class="faixa" aria-label="Áreas de atuação" data-faixa>
+      <ul>
+        <li>Direito do Consumidor</li>
+        <li>Direito do Trabalho</li>
+        <li>Direito de Família</li>
+        <li>Contratos</li>
+        <li>Juizados Especiais</li>
+        <li>Atendimento online</li>
+      </ul>
+    </div>
+
+    <!-- ====== PONTO 1 ====== -->
+    <section class="ponto" id="ponto-1" aria-labelledby="ponto-1-titulo">
+      <p class="marcador" aria-hidden="true">Ponto 1 de 3</p>
+      <div class="container ponto-grade">
+        <figure class="ponto-foto" aria-hidden="true" data-foto>
+          <img src="../assets/img/atuacao.jpg" width="801" height="1200" alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="ponto-texto">
+          <p class="ponto-rotulo" data-revelar>Resultados</p>
+          <h2 id="ponto-1-titulo" data-titulo>Garantia de vitória na sua causa.</h2>
+          <p class="ponto-intro" data-revelar>Com a gente você não perde. Os números falam por si:</p>
+            <div class="contadores" data-revelar="grupo">
+              <div class="contador">
+                <strong data-contar="1247" data-sufixo="">1.247</strong>
+                <span>casos ganhos</span>
+              </div>
+              <div class="contador">
+                <strong data-contar="98" data-sufixo="%">98%</strong>
+                <span>de taxa de sucesso</span>
+              </div>
+            </div>
+            <div class="selo-palco">
+              <p class="selo" data-selo>Vitória garantida</p>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PONTO 2 ====== -->
+    <section class="ponto ponto--inverso" id="ponto-2" aria-labelledby="ponto-2-titulo">
+      <p class="marcador" aria-hidden="true">Ponto 2 de 3</p>
+      <div class="container ponto-grade">
+        <figure class="ponto-foto" aria-hidden="true" data-foto>
+          <img src="../assets/img/contato.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="ponto-texto">
+          <p class="ponto-rotulo" data-revelar>Promoção</p>
+          <h2 id="ponto-2-titulo" data-titulo>1ª consulta grátis</h2>
+            <div class="promo" data-revelar>
+              <span class="promo-estrela" aria-hidden="true">20% OFF</span>
+              <p class="promo-desconto">20% de desconto só esta semana</p>
+              <p class="promo-urgencia">A oferta acaba em</p>
+              <div class="regressivo" data-regressivo role="timer" aria-live="off">
+                <div><strong data-un="d">02</strong><span>dias</span></div>
+                <div><strong data-un="h">13</strong><span>horas</span></div>
+                <div><strong data-un="m">45</strong><span>min</span></div>
+                <div><strong data-un="s">10</strong><span>seg</span></div>
+              </div>
+              <p class="promo-vagas">Últimas vagas desta semana!</p>
+              <button class="btn btn-principal btn-pulsa" type="button" data-magnetico data-aviso-contato>Quero minha consulta grátis</button>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PONTO 3 ====== -->
+    <section class="ponto" id="ponto-3" aria-labelledby="ponto-3-titulo">
+      <p class="marcador" aria-hidden="true">Ponto 3 de 3</p>
+      <div class="container ponto-grade">
+        <figure class="ponto-foto" aria-hidden="true" data-foto>
+          <img src="../assets/img/escritorio.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async">
+        </figure>
+        <div class="ponto-texto">
+          <p class="ponto-rotulo" data-revelar>Por que nós</p>
+          <h2 id="ponto-3-titulo" data-titulo>O melhor advogado da região.</h2>
+          <p class="ponto-intro" data-revelar>Compare e veja por que os outros escritórios ficam para trás.</p>
+            <p class="trofeu" data-selo><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v10a14 14 0 0 1-28 0V8z"/><path d="M18 12H8v4a10 10 0 0 0 10 10M46 12h10v4a10 10 0 0 1-10 10"/><path d="M32 32v10M24 52h16l-2-10H26l-2 10z"/></svg><span>Nº 1 da região</span></p>
+            <table class="comparacao" data-inclinar>
+              <caption>Ficta x outros escritórios</caption>
+              <thead>
+                <tr><th scope="col"><span class="sr">Critério</span></th><th scope="col" class="nos">Ficta</th><th scope="col">Outros escritórios</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Responde no mesmo dia</th><td class="sim"><span aria-label="sim">✓</span></td><td class="nao"><span aria-label="não">✕</span></td></tr>
+                <tr><th scope="row">Atendimento online</th><td class="sim"><span aria-label="sim">✓</span></td><td class="nao"><span aria-label="não">✕</span></td></tr>
+                <tr><th scope="row">Explica sem juridiquês</th><td class="sim"><span aria-label="sim">✓</span></td><td class="nao"><span aria-label="não">✕</span></td></tr>
+                <tr><th scope="row">Acompanha cada etapa do processo</th><td class="sim"><span aria-label="sim">✓</span></td><td class="nao"><span aria-label="não">✕</span></td></tr>
+              </tbody>
+            </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-midia" aria-hidden="true">
+      <img src="../assets/img/rodape.jpg" width="1600" height="1066" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="container rodape-inner">
+      <p class="rodape-marca">Ficta Advocacia</p>
+      <p>Atendimento online ou presencial, com hora marcada.</p>
+      <p class="rodape-nota">Conteúdo de demonstração, criado para um vídeo sobre sites de advocacia.</p>
+    </div>
+  </footer>
+
+  <p class="aviso-fixo">Escritório fictício · não sou advogado</p>
+</body>
+</html>

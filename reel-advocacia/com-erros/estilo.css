@@ -1,0 +1,253 @@
+/* Protótipo COM ERROS: o mais chamativo possível. Neon, degradê, tudo pulsando.
+   O layout vem do ../comum/base.css; aqui só pele e efeitos. */
+
+:root {
+  --fundo: #0B0620;
+  --fundo-2: #150A35;
+  --texto: #FFFFFF;
+  --suave: #CFC6F0;
+  --ouro: #FFC83D;
+  --rosa: #FF2E88;
+  --ciano: #22E1FF;
+  --verde: #39FF88;
+  --vermelho: #FF3B3B;
+  --amarelo: #FFE600;
+  --raio: 18px;
+  --fonte-titulo: "Anton", Impact, "Arial Narrow", sans-serif;
+  --fonte-corpo: "Manrope", system-ui, sans-serif;
+  --degrade: linear-gradient(100deg, var(--ouro), var(--rosa) 45%, var(--ciano) 90%);
+}
+
+body { background: radial-gradient(60rem 40rem at 80% -10%, rgba(255, 46, 136, .18), transparent 60%), var(--fundo); }
+::selection { background: var(--rosa); color: #fff; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+
+h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+
+/* Texto com degradê que corre */
+.capa h1, .ponto h2, .marca-nome {
+  background: var(--degrade); background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: brilho-corre 4s linear infinite;
+}
+/* o SplitText separa em letras: cada letra precisa herdar o degradê */
+.capa h1 *, .ponto h2 * { background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; animation: inherit; padding-block: .14em; margin-block: -.14em; }
+@keyframes brilho-corre { to { background-position: -220% 0; } }
+
+/* ------------------------------------------------ botões */
+.btn { border-radius: 999px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; transition: scale .25s cubic-bezier(.3, 1.6, .5, 1), rotate .25s cubic-bezier(.3, 1.6, .5, 1), box-shadow .25s, filter .25s; }
+.btn-principal {
+  background: linear-gradient(100deg, var(--rosa), #FF7A00, var(--ouro), var(--rosa)); background-size: 300% 100%;
+  color: #fff; box-shadow: 0 0 0 0 rgba(255, 46, 136, .6), 0 12px 40px -8px rgba(255, 46, 136, .8);
+  animation: brilho-corre 3s linear infinite;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .3);
+}
+.btn-contorno { border: 2px solid var(--ciano); color: var(--ciano); box-shadow: inset 0 0 18px rgba(34, 225, 255, .25), 0 0 18px rgba(34, 225, 255, .35); }
+.btn-topo { background: var(--amarelo); color: #111; animation: pulsar 1.6s ease-in-out infinite; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { scale: 1.1; rotate: -2deg; filter: saturate(1.4) brightness(1.1); }
+  .btn-principal:hover { box-shadow: 0 0 0 6px rgba(255, 230, 0, .35), 0 20px 60px -6px rgba(255, 46, 136, 1); }
+  .btn-contorno:hover { background: var(--ciano); color: #0B0620; }
+  .topo-nav a:hover { color: var(--amarelo); text-shadow: 0 0 12px var(--amarelo); }
+}
+@keyframes pulsar { 50% { scale: 1.08; box-shadow: 0 0 24px 4px rgba(255, 230, 0, .55); } }
+
+/* anel que pulsa em volta do botão */
+.btn-pulsa { position: relative; }
+.btn-pulsa::after {
+  content: ""; position: absolute; inset: -4px; border-radius: inherit; border: 3px solid var(--amarelo);
+  animation: anel 1.4s ease-out infinite; pointer-events: none;
+}
+@keyframes anel { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+
+/* ------------------------------------------------ topo */
+.topo { background: rgba(11, 6, 32, .7); backdrop-filter: blur(14px) saturate(1.6); -webkit-backdrop-filter: blur(14px) saturate(1.6); border-bottom: 1px solid rgba(255, 46, 136, .4); box-shadow: 0 0 30px rgba(255, 46, 136, .25); }
+.marca-nome { font-size: 2rem; }
+.marca small { color: var(--ciano); font-weight: 800; letter-spacing: .3em; text-transform: uppercase; }
+.topo-nav a { font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; transition: color .2s, text-shadow .2s; }
+
+/* Barra de progresso do scroll (o efeitos.js cria) */
+.progresso {
+  position: fixed; left: 0; top: 0; z-index: 80; width: 100%; height: 5px;
+  background: var(--degrade); transform-origin: left; transform: scaleX(0);
+  box-shadow: 0 0 14px var(--rosa);
+}
+
+/* ------------------------------------------------ capa */
+.capa-midia img { transform-origin: 50% 40%; filter: saturate(1.3) contrast(1.1); }
+.capa-veu {
+  background:
+    linear-gradient(to top, var(--fundo) 2%, rgba(11, 6, 32, .35) 55%, rgba(11, 6, 32, .55)),
+    linear-gradient(120deg, rgba(255, 46, 136, .55), rgba(34, 225, 255, .25) 60%, rgba(255, 200, 61, .35));
+  mix-blend-mode: normal;
+}
+/* bolhas de luz flutuando */
+.capa::before, .capa::after {
+  content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(60px); opacity: .75; pointer-events: none;
+}
+.capa::before { width: 26rem; height: 26rem; left: -8rem; top: 10%; background: var(--rosa); animation: flutuar 9s ease-in-out infinite alternate; }
+.capa::after { width: 22rem; height: 22rem; right: -6rem; bottom: 8%; background: var(--ciano); animation: flutuar 7s ease-in-out infinite alternate-reverse; }
+@keyframes flutuar { to { transform: translate(6rem, -4rem) scale(1.3); } }
+
+.capa h1 { font-size: clamp(3rem, 13vw, 7.5rem); line-height: .95; filter: drop-shadow(0 6px 30px rgba(255, 46, 136, .55)); }
+.capa-sub { color: var(--suave); font-weight: 600; }
+
+/* ------------------------------------------------ faixa */
+.faixa {
+  background: var(--amarelo); color: #111; transform: rotate(-2.5deg) scale(1.06);
+  margin: 1rem 0; box-shadow: 0 0 40px rgba(255, 230, 0, .45); position: relative; z-index: 2;
+}
+.faixa ul { font: 400 clamp(1.4rem, 4vw, 2.2rem)/1 var(--fonte-titulo); text-transform: uppercase; padding-block: 1.1rem; }
+.faixa li::after { content: "★"; margin-left: 2.5rem; color: var(--rosa); }
+
+/* ------------------------------------------------ pontos */
+.ponto { overflow: hidden; }
+.ponto:nth-of-type(odd) { background: radial-gradient(50rem 30rem at 10% 20%, rgba(34, 225, 255, .14), transparent 65%); }
+.ponto:nth-of-type(even) { background: radial-gradient(50rem 30rem at 90% 80%, rgba(255, 46, 136, .18), transparent 65%), var(--fundo-2); }
+.marcador { background: var(--vermelho); color: #fff; box-shadow: 0 0 18px rgba(255, 59, 59, .7); }
+
+.ponto-foto {
+  border: 3px solid transparent; border-radius: 28px;
+  background: linear-gradient(var(--fundo), var(--fundo)) padding-box, var(--degrade) border-box;
+  box-shadow: 0 0 50px rgba(255, 46, 136, .45), 0 0 120px rgba(34, 225, 255, .2);
+}
+.ponto-foto img { border-radius: 24px; transform: scale(1.3); transition: filter .4s; }
+@media (hover: hover) and (pointer: fine) { .ponto-foto:hover img { filter: saturate(1.8) hue-rotate(-20deg); } }
+
+.ponto-rotulo {
+  display: inline-block; padding: .4rem 1rem; border-radius: 99px;
+  background: var(--ciano); color: #0B0620; font-weight: 800; text-transform: uppercase; letter-spacing: .12em;
+  box-shadow: 0 0 22px rgba(34, 225, 255, .7);
+}
+.ponto h2 { font-size: clamp(3rem, 12vw, 6.4rem); line-height: .95; filter: drop-shadow(0 4px 24px rgba(255, 200, 61, .35)); }
+.ponto-intro { color: var(--suave); font-size: 1.15rem; font-weight: 600; }
+
+/* ---------- PONTO 1: contadores e selo */
+.contadores { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.75rem; }
+.contador {
+  padding: 1.1rem 1rem; border-radius: 20px; text-align: center;
+  background: rgba(255, 255, 255, .06); border: 2px solid rgba(255, 200, 61, .6);
+  box-shadow: inset 0 0 30px rgba(255, 200, 61, .15), 0 0 30px rgba(255, 200, 61, .25);
+}
+.contador strong { display: block; font: 400 clamp(2.8rem, 11vw, 4.8rem)/1 var(--fonte-titulo); color: var(--ouro); text-shadow: 0 0 24px rgba(255, 200, 61, .8); font-variant-numeric: tabular-nums; }
+.contador span { display: block; margin-top: .4rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .85rem; }
+.contador.estourou { animation: estourar .6s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes estourar { 40% { transform: scale(1.15); box-shadow: 0 0 60px 10px rgba(255, 200, 61, .7); } }
+
+/* o selo fica "carimbado" no canto da foto, para o ponto caber numa tela de celular */
+#ponto-1 .ponto-texto { position: relative; }
+.selo-palco { position: absolute; right: -.25rem; top: -5.5rem; z-index: 4; }
+.selo {
+  display: inline-grid; place-items: center; width: 7.5rem; aspect-ratio: 1; padding: .8rem; border-radius: 50%;
+  background: radial-gradient(circle, var(--vermelho) 55%, #B4001F 56%, #B4001F 62%, var(--vermelho) 63%);
+  color: #fff; font: 400 1.35rem/1 var(--fonte-titulo); text-transform: uppercase; text-align: center;
+  border: 4px dashed var(--amarelo); transform: rotate(-12deg);
+  box-shadow: 0 0 40px rgba(255, 59, 59, .8);
+  animation: batida 1.1s ease-in-out infinite;
+}
+@keyframes batida { 0%, 100% { scale: 1; } 15% { scale: 1.12; } 30% { scale: 1; } 45% { scale: 1.08; } }
+.confete { position: absolute; left: 3.75rem; top: 3.75rem; width: 10px; height: 16px; border-radius: 2px; pointer-events: none; }
+
+/* ---------- PONTO 2: banner de promoção */
+#ponto-2 .ponto-texto {
+  position: relative; padding: 1.6rem 1.1rem 1.5rem; border-radius: 28px; text-align: center;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 18px, rgba(0, 0, 0, .08) 18px 36px),
+    linear-gradient(140deg, var(--amarelo), var(--ouro) 55%, #FF8A00);
+  background-size: 51px 51px, 100% 100%;
+  color: #111; border: 4px solid #111;
+  box-shadow: 10px 10px 0 var(--rosa), 0 0 80px rgba(255, 230, 0, .5);
+  animation: listras 1.2s linear infinite, tremer 3.2s ease-in-out infinite;
+}
+@keyframes listras { to { background-position: 51px 0, 0 0; } }
+/* rotate/scale soltos (não transform): assim a entrada do GSAP, que usa transform, não briga com o tremor */
+@keyframes tremer {
+  0%, 84%, 100% { rotate: -1.5deg; scale: 1; }
+  87% { rotate: 1.5deg; scale: 1.02; } 90% { rotate: -3deg; scale: 1.03; }
+  93% { rotate: 2deg; } 96% { rotate: -2deg; }
+}
+#ponto-2 .ponto-rotulo { background: #111; color: var(--amarelo); box-shadow: none; }
+#ponto-2 h2 {
+  background: none; color: var(--vermelho); animation: none; filter: none;
+  -webkit-text-stroke: 2px #111; text-shadow: 5px 5px 0 #111;
+  font-size: clamp(3.2rem, 14vw, 7rem);
+}
+#ponto-2 h2 * { background: none; color: var(--vermelho); }
+.promo-estrela {
+  position: absolute; top: -2.6rem; right: -.8rem; z-index: 2;
+  display: grid; place-items: center; width: 6.2rem; aspect-ratio: 1;
+  font: 400 1.5rem/1 var(--fonte-titulo); color: #fff; text-align: center;
+  background: var(--rosa);
+  clip-path: polygon(50% 0, 61% 14%, 79% 9%, 80% 27%, 97% 33%, 87% 50%, 97% 67%, 80% 73%, 79% 91%, 61% 86%, 50% 100%, 39% 86%, 21% 91%, 20% 73%, 3% 67%, 13% 50%, 3% 33%, 20% 27%, 21% 9%, 39% 14%);
+  animation: girar 6s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+.promo-desconto {
+  display: inline-block; margin-top: .6rem; padding: .5rem 1rem; border-radius: 10px;
+  background: var(--vermelho); color: #fff; font: 400 clamp(1.05rem, 4.6vw, 2.2rem)/1.1 var(--fonte-titulo); text-transform: uppercase;
+  box-shadow: 4px 4px 0 #111; animation: piscar 1s steps(1) infinite;
+}
+@keyframes piscar { 50% { background: #111; color: var(--amarelo); } }
+.promo-urgencia { margin-top: 1.2rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.regressivo { display: flex; justify-content: center; gap: .5rem; margin-top: .5rem; }
+.regressivo div { min-width: 4.2rem; padding: .5rem .4rem; border-radius: 12px; background: #111; color: #fff; box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
+.regressivo strong { display: block; font: 400 clamp(2rem, 9vw, 2.8rem)/1 var(--fonte-titulo); color: var(--amarelo); font-variant-numeric: tabular-nums; }
+.regressivo span { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+.regressivo .tique { animation: tique .35s ease-out; }
+@keyframes tique { from { transform: scale(1.35); color: #fff; } }
+.promo-vagas { margin-top: 1rem; font-weight: 800; color: #B4001F; animation: pulsar-texto .9s ease-in-out infinite; }
+@keyframes pulsar-texto { 50% { transform: scale(1.08); } }
+.promo .btn { margin-top: 1rem; width: 100%; max-width: 26rem; min-height: 3.4rem; font-size: clamp(.92rem, 3.8vw, 1.1rem); }
+.promo .btn-principal { background: linear-gradient(100deg, #00B85C, var(--verde), #00B85C); background-size: 300% 100%; color: #062A14; text-shadow: none; border: 3px solid #111; }
+
+/* ---------- PONTO 3: o melhor + comparação */
+.trofeu {
+  display: inline-flex; align-items: center; gap: .6rem; margin-top: 1.2rem; padding: .5rem 1.1rem .5rem .6rem;
+  border-radius: 99px; background: linear-gradient(100deg, var(--ouro), #FFE9A8, var(--ouro)); background-size: 200% 100%;
+  color: #3A2600; font: 400 1.3rem/1 var(--fonte-titulo); text-transform: uppercase;
+  box-shadow: 0 0 40px rgba(255, 200, 61, .7); animation: brilho-corre 2.5s linear infinite, flutuar-leve 2.4s ease-in-out infinite;
+}
+.trofeu svg { width: 2.4rem; height: 2.4rem; fill: #FFF4CC; stroke: #3A2600; stroke-width: 3; stroke-linejoin: round; }
+@keyframes flutuar-leve { 50% { translate: 0 -6px; } }
+
+.comparacao {
+  width: 100%; margin-top: 1.4rem; border-radius: 20px; overflow: hidden;
+  background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 46, 136, .6);
+  box-shadow: 0 0 50px rgba(255, 46, 136, .35);
+}
+.comparacao caption { caption-side: top; padding-bottom: .6rem; text-align: left; font: 400 1.3rem/1 var(--fonte-titulo); text-transform: uppercase; color: var(--ciano); }
+.comparacao th, .comparacao td { padding: .6rem .7rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.comparacao thead th { font: 400 1rem/1.1 var(--fonte-titulo); text-transform: uppercase; letter-spacing: .04em; color: var(--suave); }
+.comparacao thead th.nos { background: var(--ouro); color: #3A2600; font-size: 1.25rem; }
+.comparacao tbody th { text-align: left; font-weight: 700; font-size: .95rem; }
+.comparacao td { text-align: center; width: 24%; font-size: 1.6rem; font-weight: 800; }
+.comparacao .sim { background: rgba(57, 255, 136, .1); }
+.comparacao .sim span { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--verde); color: #062A14; box-shadow: 0 0 20px var(--verde); }
+.comparacao .nao span { color: var(--vermelho); text-shadow: 0 0 14px var(--vermelho); display: inline-block; }
+@media (hover: hover) and (pointer: fine) {
+  .comparacao tbody tr { transition: background .2s, scale .2s; }
+  .comparacao tbody tr:hover { background: rgba(255, 46, 136, .2); scale: 1.03; }
+}
+
+/* ------------------------------------------------ rodapé */
+.rodape { background: #05020F; color: var(--suave); border-top: 2px solid var(--rosa); }
+.rodape-marca { color: var(--ouro); text-transform: uppercase; }
+
+/* ------------------------------------------------ cursor que segue o mouse (só mouse) */
+.cursor {
+  position: fixed; left: 0; top: 0; z-index: 99; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--amarelo); mix-blend-mode: difference; pointer-events: none; opacity: 0;
+  transition: width .3s cubic-bezier(.16, 1, .3, 1), height .3s cubic-bezier(.16, 1, .3, 1), opacity .3s;
+}
+.cursor.ativo { opacity: 1; }
+.cursor.sobre-link { width: 70px; height: 70px; }
+
+/* ------------------------------------------------ desktop */
+@media (min-width: 900px) {
+  .selo-palco { top: auto; bottom: -2rem; right: -1rem; }
+  .selo { width: 9.5rem; font-size: 1.5rem; }
+  #ponto-2 .ponto-texto { padding: 3rem 2.5rem 2.5rem; }
+  #ponto-2 h2 { font-size: clamp(3.4rem, 5.6vw, 5.4rem); }
+  .promo-estrela { width: 8.5rem; top: -3rem; right: -2.5rem; font-size: 1.8rem; }
+  .comparacao tbody th { font-size: 1.05rem; }
+}
