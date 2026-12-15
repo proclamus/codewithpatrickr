@@ -103,11 +103,11 @@
       .from(sub, { y: 80, opacity: 0, skewY: 8, duration: 1 }, 1.1)
       .from(botoes, { scale: 0, rotate: -25, opacity: 0, duration: 1.2, ease: 'elastic.out(1, 0.45)', stagger: 0.15 }, 1.3)
       .from('.capa-retrato', { scale: 0, rotate: 30, opacity: 0, duration: 1.6, ease: 'elastic.out(1, 0.5)' }, 0.6);
-    gsap.to('.capa-retrato', { y: -160, rotate: 6, ease: 'none', scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.capa-retrato', { y: -160, ease: 'none', scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom top', scrub: true } });
 
     // ao rolar: foto em parallax forte, título sobe e some
     gsap.to(img, { yPercent: 28, scale: 1.45, ease: 'none', scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.capa-inner', { y: -220, opacity: 0, rotate: -4, ease: 'none', scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom 20%', scrub: true } });
+    gsap.to('.capa-inner', { y: -220, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom 20%', scrub: true } });
   }
 
   /* ---------------------------------------------------------------- faixa: marquee que acelera e entorta com o scroll */

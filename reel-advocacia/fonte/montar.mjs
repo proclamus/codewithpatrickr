@@ -21,8 +21,9 @@ const esc = (s) => String(s)
 const fmt = (n) => n.toLocaleString('pt-BR');
 
 async function hash(relativo) {
-  const buf = await readFile(path.join(PASTA, relativo));
-  return createHash('sha1').update(buf).digest('hex').slice(0, 8);
+  // CRLF -> LF: o Git no Windows troca a quebra de linha; o hash não deve mudar por causa disso
+  const texto = (await readFile(path.join(PASTA, relativo), 'utf8')).replace(/\r\n/g, '\n');
+  return createHash('sha1').update(texto).digest('hex').slice(0, 8);
 }
 
 // ------------------------------------------------------------------ ícones (traço, cor vem do CSS)
