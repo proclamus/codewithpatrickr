@@ -49,6 +49,19 @@ h3 { font-family: var(--fonte-corpo); font-weight: 600; font-size: 1.05rem; line
 .capa-veu { background: linear-gradient(to top, var(--escuro) 4%, rgba(18, 17, 16, .55) 50%, rgba(18, 17, 16, .4)); }
 .capa h1 { color: #fff; }
 .capa-sub { color: #D6D2CB; }
+/* Retrato: arco com fio dourado deslocado atrás (se desenha na entrada) e um reflexo que passa uma vez */
+.capa-retrato-moldura { box-shadow: 0 30px 60px -30px #000; }
+.capa-retrato::before {
+  content: ""; position: absolute; z-index: -1; left: .7rem; top: .7rem; width: 100%; aspect-ratio: 4 / 5;
+  border: 1px solid var(--marca); border-radius: 999px 999px var(--raio) var(--raio);
+}
+.capa-retrato-moldura::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 200, .22) 50%, transparent 65%);
+  transform: translateX(-100%);
+}
+.capa-retrato figcaption { margin-top: 1.2rem; color: var(--claro-suave); } /* abaixo do fio deslocado */
+
 @media (min-width: 900px) {
   .capa-veu { background: linear-gradient(90deg, rgba(18, 17, 16, .92) 25%, rgba(18, 17, 16, .35) 70%, rgba(18, 17, 16, .2)); }
 }
@@ -74,9 +87,25 @@ h3 { font-family: var(--fonte-corpo); font-weight: 600; font-size: 1.05rem; line
 .ponto-intro { color: var(--suave); }
 
 /* ---------- PONTO 1: áreas + como funciona */
-.areas { margin-top: 1.5rem; border-top: 1px solid var(--linha); }
-.areas li { padding: .85rem 0; border-bottom: 1px solid var(--linha); }
-.areas p { color: var(--suave); font-size: .98rem; }
+/* três cards: no celular empilhados com o ícone ao lado; no desktop, lado a lado */
+.areas-cards { display: grid; gap: .7rem; margin-top: 1.5rem; }
+.card-area {
+  display: grid; grid-template-columns: 2.5rem 1fr; column-gap: .9rem; align-items: start;
+  padding: .95rem 1rem; background: var(--superficie); border: 1px solid var(--linha); border-radius: 6px;
+  transition: border-color .3s var(--ease), box-shadow .3s var(--ease), translate .3s var(--ease);
+}
+.card-icone { grid-row: span 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #F6F1E6; color: var(--marca-escura); }
+.card-icone svg { width: 1.3rem; height: 1.3rem; }
+.card-area h3 { font-size: 1rem; }
+.card-area p { margin-top: .15rem; color: var(--suave); font-size: .92rem; line-height: 1.45; }
+@media (hover: hover) and (pointer: fine) {
+  .card-area:hover { border-color: rgba(201, 163, 90, .8); box-shadow: 0 14px 30px -22px rgba(18, 17, 16, .45); translate: 0 -2px; }
+}
+@media (min-width: 1100px) {
+  .areas-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .card-area { grid-template-columns: 1fr; padding: 1.15rem 1.1rem 1.2rem; }
+  .card-icone { grid-row: auto; margin-bottom: .8rem; }
+}
 .como { margin-top: 1.6rem; }
 .passos { display: grid; gap: .7rem; margin-top: .8rem; counter-reset: passo; }
 .passos li { display: flex; align-items: baseline; gap: .8rem; color: var(--suave); }
@@ -98,6 +127,26 @@ h3 { font-family: var(--fonte-corpo); font-weight: 600; font-size: 1.05rem; line
 /* ---------- PONTO 3: apresentação objetiva */
 .fatos dd { font-weight: 400; }
 
+/* ------------------------------------------------ localização */
+.mapa { background: var(--superficie); border: 1px solid var(--linha); box-shadow: 0 24px 50px -36px rgba(18, 17, 16, .5); }
+.mapa figcaption { color: var(--suave); border-top: 1px solid var(--linha); }
+.mapa-fundo { fill: #ECE9E3; }
+.mapa-quadras rect { fill: #FFFFFF; }
+.mapa-praca { fill: #DCE3D3; }
+.mapa-ruas path { stroke: #F7F5F1; }
+.mapa-rota { stroke: var(--marca-escura); }
+.mapa-estacao { fill: var(--escuro); stroke: #fff; stroke-width: 3; }
+.mapa-pin { fill: var(--escuro); }
+.mapa-pin-miolo { fill: var(--marca); }
+.mapa-pulso { fill: var(--marca); opacity: .35; animation: pulso-leve 2.8s ease-out infinite; }
+@keyframes pulso-leve { from { transform: scale(.6); opacity: .45; } to { transform: scale(2); opacity: 0; } }
+.mapa-rotulo { fill: var(--suave); }
+.mapa-rotulo--forte { fill: var(--texto); }
+.mapa-rotulo--suave { fill: #7E8A72; font-weight: 500; }
+.etiqueta { color: var(--marca-escura); }
+.btn-contorno-escuro { margin-top: 1.5rem; border: 1px solid var(--texto); color: var(--texto); }
+@media (hover: hover) and (pointer: fine) { .btn-contorno-escuro:hover { background: var(--texto); color: var(--claro); } }
+
 /* ------------------------------------------------ rodapé */
 .rodape { background: var(--escuro); color: var(--claro-suave); }
 .rodape-marca { color: var(--claro); }
@@ -114,5 +163,12 @@ h3 { font-family: var(--fonte-corpo); font-weight: 600; font-size: 1.05rem; line
 .mov [data-revelar="grupo"].visivel > :nth-child(4) { transition-delay: .24s; }
 .mov .ponto-foto img { opacity: 0; transition: opacity 1.2s var(--ease), transform 1.2s var(--ease); }
 .mov .ponto-foto.visivel img { opacity: 1; }
-.mov .capa-midia img { opacity: 0; transform: scale(1.03); transition: opacity 1.4s var(--ease), transform 2.4s var(--ease); }
+.mov .capa-midia img { opacity: 0; transform: scale(1.08); transition: opacity 1.4s var(--ease), transform 7s var(--ease); }
 .mov .capa-midia.visivel img { opacity: 1; transform: none; }
+.mov .capa-retrato { opacity: 0; transform: translateY(18px); transition: opacity 1s var(--ease) .25s, transform 1.2s var(--ease) .25s; }
+.mov .capa-retrato.visivel { opacity: 1; transform: none; }
+.mov .capa-retrato::before { clip-path: inset(0 100% 100% 0); transition: clip-path 1.8s var(--ease) .7s; }
+.mov .capa-retrato.visivel::before { clip-path: inset(0 0 0 0); }
+.mov .capa-retrato.visivel .capa-retrato-moldura::after { opacity: 1; transform: translateX(100%); transition: transform 1.8s var(--ease) 1.1s, opacity .2s 1.1s; }
+.mov .mapa-rota { transition: stroke-dashoffset 2.2s var(--ease) .4s; }
+.mov .mapa.visivel .mapa-rota { stroke-dashoffset: 0; }

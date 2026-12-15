@@ -15,16 +15,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../comum/base.css?v=069ac867">
-  <link rel="stylesheet" href="estilo.css?v=83d90066">
+  <link rel="stylesheet" href="../comum/base.css?v=e9ce9f50">
+  <link rel="stylesheet" href="estilo.css?v=86ffb561">
   <link rel="preload" as="image" href="../assets/img/capa.jpg" fetchpriority="high">
   <script src="../comum/portao.js?v=9aa057f7"></script>
   <script src="/vendor/gsap.min.js?v=3.15.0" defer></script>
   <script src="/vendor/ScrollTrigger.min.js?v=3.15.0" defer></script>
   <script src="/vendor/SplitText.min.js?v=3.15.0" defer></script>
   <script src="/vendor/lenis.min.js?v=1.3.26" defer></script>
-  <script src="efeitos.js?v=c2dc17ba" defer></script>
-  <script src="../comum/comum.js?v=5affa730" defer></script>
+  <script src="efeitos.js?v=b93279f1" defer></script>
+  <script src="../comum/comum.js?v=8421a981" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -39,6 +39,7 @@
         <a href="#ponto-1">Atuação</a>
         <a href="#ponto-2">Contato</a>
         <a href="#ponto-3">O escritório</a>
+        <a href="#localizacao">Localização</a>
       </nav>
       <a class="btn btn-topo" href="#ponto-2" data-magnetico>Fale conosco</a>
     </div>
@@ -53,12 +54,20 @@
         <span class="capa-veu"></span>
       </div>
       <div class="container capa-inner">
-        <h1 id="capa-titulo" data-titulo>Advocacia para as questões do seu dia a dia.</h1>
-        <p class="capa-sub" data-revelar>Direito do Consumidor, do Trabalho e de Família. Atendimento online ou presencial, com hora marcada.</p>
-        <div class="capa-acoes" data-revelar="grupo">
-          <a class="btn btn-principal" href="#ponto-2" data-magnetico>Fale conosco</a>
-          <a class="btn btn-contorno" href="#ponto-1">Áreas de atuação</a>
+        <div class="capa-texto">
+          <h1 id="capa-titulo" data-titulo>Advocacia para as questões do seu dia a dia.</h1>
+          <p class="capa-sub" data-revelar>Direito do Consumidor, do Trabalho e de Família. Atendimento online ou presencial, com hora marcada.</p>
+          <div class="capa-acoes" data-revelar="grupo">
+            <a class="btn btn-principal" href="#ponto-2" data-magnetico>Fale conosco</a>
+            <a class="btn btn-contorno" href="#ponto-1">Áreas de atuação</a>
+          </div>
         </div>
+        <figure class="capa-retrato" data-retrato data-inclinar>
+          <div class="capa-retrato-moldura">
+            <img src="../assets/img/advogado.jpg" width="800" height="1000" alt="" fetchpriority="high">
+          </div>
+          <figcaption>Imagem ilustrativa</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -134,7 +143,7 @@
       <p class="marcador" aria-hidden="true">Ponto 3 de 3</p>
       <div class="container ponto-grade">
         <figure class="ponto-foto" aria-hidden="true" data-foto>
-          <img src="../assets/img/escritorio.jpg" width="800" height="1200" alt="" loading="lazy" decoding="async">
+          <img src="../assets/img/escritorio.jpg" width="1400" height="933" alt="" loading="lazy" decoding="async">
         </figure>
         <div class="ponto-texto">
           <p class="ponto-rotulo" data-revelar>Por que nós</p>
@@ -153,6 +162,50 @@
                 <tr><th scope="row">Acompanha cada etapa do processo</th><td class="sim"><span aria-label="sim">✓</span></td><td class="nao"><span aria-label="não">✕</span></td></tr>
               </tbody>
             </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== LOCALIZAÇÃO (igual nas duas versões) ====== -->
+    <section class="ponto ponto--local" id="localizacao" aria-labelledby="localizacao-titulo">
+      <div class="container ponto-grade">
+        <figure class="mapa" data-revelar data-mapa>
+          <svg class="mapa-svg" viewBox="0 0 560 420" role="img" aria-label="Mapa ilustrativo · endereço fictício">
+            <rect class="mapa-fundo" width="560" height="420"/>
+            <g class="mapa-quadras">
+              <rect x="20" y="20" width="100" height="40" rx="6"/><rect x="160" y="20" width="100" height="40" rx="6"/><rect x="300" y="20" width="100" height="40" rx="6"/><rect x="440" y="20" width="100" height="40" rx="6"/>
+              <rect x="160" y="100" width="100" height="70" rx="6"/><rect x="300" y="100" width="100" height="70" rx="6"/><rect x="440" y="100" width="100" height="70" rx="6"/>
+              <rect x="20" y="210" width="100" height="70" rx="6"/><rect x="160" y="210" width="100" height="70" rx="6"/><rect x="440" y="210" width="100" height="70" rx="6"/>
+              <rect x="20" y="320" width="100" height="80" rx="6"/><rect x="300" y="320" width="100" height="80" rx="6"/><rect x="440" y="320" width="100" height="80" rx="6"/>
+            </g>
+            <rect class="mapa-praca" x="20" y="100" width="100" height="70" rx="6"/>
+            <rect class="mapa-praca" x="300" y="210" width="100" height="70" rx="6"/>
+            <g class="mapa-ruas">
+              <path d="M0 80H560M0 190H560M0 300H560M140 0V420M280 0V420M420 0V420"/>
+            </g>
+            <path class="mapa-rota" pathLength="1" d="M140 300H280V190H420V158"/>
+            <circle class="mapa-estacao" cx="140" cy="300" r="9"/>
+            <text class="mapa-rotulo" x="152" y="326">Metrô</text>
+            <text class="mapa-rotulo mapa-rotulo--suave" x="350" y="250" text-anchor="middle">Praça</text>
+            <circle class="mapa-pulso" cx="420" cy="150" r="14"/>
+            <path class="mapa-pin" d="M420 150c-13-17-21-27-21-39a21 21 0 1 1 42 0c0 12-8 22-21 39z"/>
+            <circle class="mapa-pin-miolo" cx="420" cy="111" r="7"/>
+            <text class="mapa-rotulo mapa-rotulo--forte" x="452" y="96">Escritório</text>
+          </svg>
+          <figcaption>Mapa ilustrativo · endereço fictício</figcaption>
+        </figure>
+        <div class="ponto-texto">
+          <p class="ponto-rotulo" data-revelar>Localização</p>
+          <h2 id="localizacao-titulo" data-titulo>Onde fica o escritório</h2>
+          <p class="ponto-intro" data-revelar>O atendimento presencial é feito no escritório, com hora marcada. Também atendemos online.</p>
+          <dl class="dados" data-revelar="grupo">
+            <div><dt>Endereço</dt><dd>Rua Exemplo, 000 · Centro <span class="etiqueta">fictício</span></dd></div>
+            <div><dt>Como chegar</dt><dd>A 5 minutos a pé da estação de metrô</dd></div>
+            <div><dt>Presencial</dt><dd>Com hora marcada</dd></div>
+          </dl>
+          <div data-revelar>
+            <button class="btn btn-contorno-escuro" type="button" data-aviso-contato="Protótipo: o endereço é fictício.">Abrir no mapa</button>
+          </div>
         </div>
       </div>
     </section>

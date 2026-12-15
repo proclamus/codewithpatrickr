@@ -14,7 +14,7 @@
       aviso.setAttribute('role', 'status');
       document.body.appendChild(aviso);
     }
-    aviso.textContent = 'Protótipo: este botão não envia mensagem.';
+    aviso.textContent = btn.getAttribute('data-aviso-contato') || 'Protótipo: este botão não envia mensagem.';
     aviso.classList.add('visivel');
     clearTimeout(timer);
     timer = setTimeout(function () { aviso.classList.remove('visivel'); }, 2600);

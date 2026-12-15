@@ -57,8 +57,14 @@ table { border-collapse: collapse; }
 .capa {
   position: relative; isolation: isolate; overflow: hidden;
   min-height: calc(100svh - var(--topo-h) - var(--aviso-h));
-  display: flex; align-items: flex-end; padding: 7rem 0 3.5rem;
+  display: flex; align-items: center; padding: 2.25rem 0 2.75rem;
 }
+.capa-inner { display: grid; gap: 1.5rem; }
+/* retrato em arco: no celular vem antes do título, menor; no desktop fica à direita */
+.capa-retrato { position: relative; isolation: isolate; order: -1; width: min(10.5rem, 42vw); }
+.capa-retrato-moldura { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 999px 999px var(--raio) var(--raio); }
+.capa-retrato-moldura img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.capa-retrato figcaption { margin-top: .55rem; font-size: .72rem; letter-spacing: .04em; opacity: .75; }
 .capa-midia { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .capa-midia img { width: 100%; height: 100%; object-fit: cover; }
 .capa-veu { position: absolute; inset: 0; pointer-events: none; }
@@ -66,7 +72,9 @@ table { border-collapse: collapse; }
 .capa-sub { max-width: 34rem; margin-top: 1.25rem; font-size: 1.1rem; }
 .capa-acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
 @media (min-width: 900px) {
-  .capa { align-items: center; padding: 6rem 0; }
+  .capa { padding: 5rem 0; }
+  .capa-inner { grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr); gap: 4rem; align-items: center; }
+  .capa-retrato { order: 0; width: 100%; max-width: 22rem; justify-self: end; }
 }
 
 /* ------------------------------------------------ faixa de áreas */
@@ -94,6 +102,19 @@ table { border-collapse: collapse; }
   .ponto-foto { aspect-ratio: 4 / 5; max-height: 76vh; }
   .ponto--inverso .ponto-foto { order: 2; }
 }
+
+/* ------------------------------------------------ localização: mapa ilustrado */
+.mapa { position: relative; overflow: hidden; border-radius: var(--raio); }
+.mapa-svg { width: 100%; height: auto; }
+.mapa figcaption { padding: .6rem .9rem; font-size: .8rem; }
+.mapa-ruas path { fill: none; stroke-width: 14; stroke-linecap: square; }
+.mapa-rota { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.mapa-rotulo { font: 600 15px/1 var(--fonte-corpo); }
+.mapa-pulso { transform-box: fill-box; transform-origin: center; }
+.mov .mapa-rota { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.etiqueta { display: inline-block; margin-left: .35rem; padding: .05rem .5rem; border: 1px dashed currentColor; border-radius: 99px; font-size: .72rem; font-weight: 600; vertical-align: .1em; opacity: .8; }
+.ponto--local .ponto-foto, .ponto--local .mapa { align-self: center; }
+@media (min-width: 900px) { .ponto--local .mapa { max-height: none; } }
 
 /* Marcador do ponto: some com ?limpo no endereço */
 .marcador {

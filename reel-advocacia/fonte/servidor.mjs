@@ -10,9 +10,15 @@
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { watch } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
-import { montar } from './montar.mjs';
+
+// Importa o montar.mjs de novo a cada build: assim mudanças no próprio gerador valem sem reiniciar.
+const GERADOR = pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), 'montar.mjs')).href;
+async function montar(opcoes) {
+  const m = await import(`${GERADOR}?t=${Date.now()}`);
+  return m.montar(opcoes);
+}
 
 const PASTA = path.dirname(path.dirname(fileURLToPath(import.meta.url))); // reel-advocacia/
 const RAIZ = path.dirname(PASTA); // raiz do repositório

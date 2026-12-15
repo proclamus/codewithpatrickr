@@ -14,6 +14,7 @@ export const comum = {
     { href: '#ponto-1', texto: 'Atuação' },
     { href: '#ponto-2', texto: 'Contato' },
     { href: '#ponto-3', texto: 'O escritório' },
+    { href: '#localizacao', texto: 'Localização' },
   ],
   botaoTopo: { href: '#ponto-2', texto: 'Fale conosco' },
 
@@ -22,6 +23,7 @@ export const comum = {
     sub: 'Direito do Consumidor, do Trabalho e de Família. Atendimento online ou presencial, com hora marcada.',
     botao: { href: '#ponto-2', texto: 'Fale conosco' },
     link: { href: '#ponto-1', texto: 'Áreas de atuação' },
+    legenda: 'Imagem ilustrativa',
   },
 
   faixa: [
@@ -33,6 +35,22 @@ export const comum = {
     'Atendimento online',
   ],
 
+  // Seção depois dos 3 pontos, igual nas duas versões. Endereço e mapa são fictícios.
+  localizacao: {
+    rotulo: 'Localização',
+    titulo: 'Onde fica o escritório',
+    intro: 'O atendimento presencial é feito no escritório, com hora marcada. Também atendemos online.',
+    dados: [
+      { termo: 'Endereço', valor: 'Rua Exemplo, 000 · Centro', marca: 'fictício' },
+      { termo: 'Como chegar', valor: 'A 5 minutos a pé da estação de metrô' },
+      { termo: 'Presencial', valor: 'Com hora marcada' },
+    ],
+    botao: 'Abrir no mapa',
+    aviso: 'Protótipo: o endereço é fictício.',
+    legenda: 'Mapa ilustrativo · endereço fictício',
+    rotulos: { estacao: 'Metrô', escritorio: 'Escritório', praca: 'Praça' },
+  },
+
   rodape: {
     linha: 'Atendimento online ou presencial, com hora marcada.',
     nota: 'Conteúdo de demonstração, criado para um vídeo sobre sites de advocacia.',
@@ -43,10 +61,27 @@ export const comum = {
 // Para trocar, salve a sua imagem com o MESMO nome por cima do placeholder.
 // largura/altura só reservam o espaço (o CSS recorta com object-fit: cover).
 export const imagens = {
+  advogado: { arquivo: 'advogado.jpg', largura: 800, altura: 1000, sugestao: 'retrato do advogado, vertical 4:5, rosto borrado' },
   capa: { arquivo: 'capa.jpg', largura: 2000, altura: 1333, sugestao: 'biblioteca com sofá, martelo e estátua da Justiça' },
   ponto1: { arquivo: 'atuacao.jpg', largura: 801, altura: 1200, sugestao: 'advogado escrevendo à mesa, documentos (vertical)' },
   ponto2: { arquivo: 'contato.jpg', largura: 1600, altura: 900, sugestao: 'reunião com três pessoas à mesa' },
-  ponto3: { arquivo: 'escritorio.jpg', largura: 800, altura: 1200, sugestao: 'homem de terno de braços cruzados (vertical)' },
+  ponto3: { arquivo: 'escritorio.jpg', largura: 1400, altura: 933, sugestao: 'estante de livros com escada' },
+  // Seção depois dos 3 pontos, igual nas duas versões. Endereço e mapa são fictícios.
+  localizacao: {
+    rotulo: 'Localização',
+    titulo: 'Onde fica o escritório',
+    intro: 'O atendimento presencial é feito no escritório, com hora marcada. Também atendemos online.',
+    dados: [
+      { termo: 'Endereço', valor: 'Rua Exemplo, 000 · Centro', marca: 'fictício' },
+      { termo: 'Como chegar', valor: 'A 5 minutos a pé da estação de metrô' },
+      { termo: 'Presencial', valor: 'Com hora marcada' },
+    ],
+    botao: 'Abrir no mapa',
+    aviso: 'Protótipo: o endereço é fictício.',
+    legenda: 'Mapa ilustrativo · endereço fictício',
+    rotulos: { estacao: 'Metrô', escritorio: 'Escritório', praca: 'Praça' },
+  },
+
   rodape: { arquivo: 'rodape.jpg', largura: 1600, altura: 1066, sugestao: 'martelo sobre fundo escuro' },
 };
 
@@ -70,9 +105,9 @@ export const pontos = [
       titulo: 'Áreas de atuação e como funciona o atendimento',
       intro: 'O escritório atende questões de Direito do Consumidor, do Trabalho e de Família.',
       areas: [
-        { nome: 'Direito do Consumidor', texto: 'Cobrança indevida, produto com defeito e serviço não prestado.' },
-        { nome: 'Direito do Trabalho', texto: 'Rescisão, verbas não pagas, horas extras e FGTS.' },
-        { nome: 'Direito de Família', texto: 'Divórcio, pensão alimentícia e guarda.' },
+        { nome: 'Direito do Consumidor', icone: 'consumidor', texto: 'Cobrança indevida, produto com defeito e serviço não prestado.' },
+        { nome: 'Direito do Trabalho', icone: 'trabalho', texto: 'Rescisão, verbas não pagas, horas extras e FGTS.' },
+        { nome: 'Direito de Família', icone: 'familia', texto: 'Divórcio, pensão alimentícia e guarda.' },
       ],
       passos: [
         'Você entra em contato e descreve a situação.',

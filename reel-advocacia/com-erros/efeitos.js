@@ -101,7 +101,9 @@
         duration: 1.3, ease: 'back.out(2.6)', stagger: { each: 0.035, from: 'random' }
       }, 0.3)
       .from(sub, { y: 80, opacity: 0, skewY: 8, duration: 1 }, 1.1)
-      .from(botoes, { scale: 0, rotate: -25, opacity: 0, duration: 1.2, ease: 'elastic.out(1, 0.45)', stagger: 0.15 }, 1.3);
+      .from(botoes, { scale: 0, rotate: -25, opacity: 0, duration: 1.2, ease: 'elastic.out(1, 0.45)', stagger: 0.15 }, 1.3)
+      .from('.capa-retrato', { scale: 0, rotate: 30, opacity: 0, duration: 1.6, ease: 'elastic.out(1, 0.5)' }, 0.6);
+    gsap.to('.capa-retrato', { y: -160, rotate: 6, ease: 'none', scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom top', scrub: true } });
 
     // ao rolar: foto em parallax forte, título sobe e some
     gsap.to(img, { yPercent: 28, scale: 1.45, ease: 'none', scrollTrigger: { trigger: '.capa', start: 'top top', end: 'bottom top', scrub: true } });
@@ -131,15 +133,16 @@
   /* ---------------------------------------------------------------- pontos: foto, título explodindo, entradas */
   function pontos() {
     $$('.ponto').forEach(function (sec, i) {
-      var foto = $('[data-foto]', sec);
-      var img = $('img', foto);
+      var foto = $('[data-foto]', sec); // a seção de localização não tem foto (tem o mapa)
       var h2 = $('h2', sec);
       var gatilho = { trigger: sec, start: 'top 70%', once: true };
 
-      gsap.fromTo(foto,
-        { clipPath: 'circle(0% at 50% 50%)', rotate: i % 2 ? 14 : -14, scale: 0.6 },
-        { clipPath: 'circle(75% at 50% 50%)', rotate: i % 2 ? 2 : -2, scale: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: gatilho });
-      gsap.fromTo(img, { yPercent: -14 }, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (foto) {
+        gsap.fromTo(foto,
+          { clipPath: 'circle(0% at 50% 50%)', rotate: i % 2 ? 14 : -14, scale: 0.6 },
+          { clipPath: 'circle(75% at 50% 50%)', rotate: i % 2 ? 2 : -2, scale: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: gatilho });
+        gsap.fromTo($('img', foto), { yPercent: -14 }, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+      }
 
       // letras voam de todos os lados e se montam
       gsap.from(letras(h2), {
@@ -232,6 +235,14 @@
       .to('.comparacao .nao span', { x: 6, duration: 0.06, repeat: 7, yoyo: true, ease: 'none' });
   }
 
+  /* ---------------------------------------------------------------- localização: rota se desenha, pin cai quicando */
+  function mapa() {
+    var fig = $('[data-mapa]');
+    if (!fig) return;
+    gsap.to($('.mapa-rota', fig), { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: fig, start: 'top 80%', end: 'center 45%', scrub: true } });
+    gsap.from($$('.mapa-pin, .mapa-pin-miolo', fig), { y: -160, duration: 1.1, ease: 'bounce.out', scrollTrigger: { trigger: fig, start: 'top 60%', once: true } });
+  }
+
   /* ---------------------------------------------------------------- mouse: botões magnéticos, tilt, cursor */
   function mouse() {
     $$('[data-magnetico]').forEach(function (el) {
@@ -279,6 +290,7 @@
   seguro('contadores', contadores);
   seguro('promo', promo);
   seguro('comparação', comparacao);
+  seguro('mapa', mapa);
   if (ponteiroFino) seguro('mouse', mouse);
 
   window.addEventListener('load', function () { ScrollTrigger.refresh(); });

@@ -25,6 +25,41 @@ async function hash(relativo) {
   return createHash('sha1').update(buf).digest('hex').slice(0, 8);
 }
 
+// ------------------------------------------------------------------ ícones (traço, cor vem do CSS)
+const ICONES = {
+  consumidor: '<path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  trabalho: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 13h18"/>',
+  familia: '<circle cx="8.5" cy="7.5" r="3"/><circle cx="16.5" cy="9" r="2.3"/><path d="M3 20v-.5a5.5 5.5 0 0 1 11 0v.5"/><path d="M14.5 15.2A4.3 4.3 0 0 1 21 18.8v1.2"/>',
+};
+const icone = (nome) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[nome] || ''}</svg>`;
+
+// Mapa ilustrado (SVG, sem serviço externo): ruas, quadras, praça, rota do metrô até o escritório.
+function mapa(l) {
+  const r = l.rotulos;
+  return `<svg class="mapa-svg" viewBox="0 0 560 420" role="img" aria-label="${esc(l.legenda)}">
+            <rect class="mapa-fundo" width="560" height="420"/>
+            <g class="mapa-quadras">
+              <rect x="20" y="20" width="100" height="40" rx="6"/><rect x="160" y="20" width="100" height="40" rx="6"/><rect x="300" y="20" width="100" height="40" rx="6"/><rect x="440" y="20" width="100" height="40" rx="6"/>
+              <rect x="160" y="100" width="100" height="70" rx="6"/><rect x="300" y="100" width="100" height="70" rx="6"/><rect x="440" y="100" width="100" height="70" rx="6"/>
+              <rect x="20" y="210" width="100" height="70" rx="6"/><rect x="160" y="210" width="100" height="70" rx="6"/><rect x="440" y="210" width="100" height="70" rx="6"/>
+              <rect x="20" y="320" width="100" height="80" rx="6"/><rect x="300" y="320" width="100" height="80" rx="6"/><rect x="440" y="320" width="100" height="80" rx="6"/>
+            </g>
+            <rect class="mapa-praca" x="20" y="100" width="100" height="70" rx="6"/>
+            <rect class="mapa-praca" x="300" y="210" width="100" height="70" rx="6"/>
+            <g class="mapa-ruas">
+              <path d="M0 80H560M0 190H560M0 300H560M140 0V420M280 0V420M420 0V420"/>
+            </g>
+            <path class="mapa-rota" pathLength="1" d="M140 300H280V190H420V158"/>
+            <circle class="mapa-estacao" cx="140" cy="300" r="9"/>
+            <text class="mapa-rotulo" x="152" y="326">${esc(r.estacao)}</text>
+            <text class="mapa-rotulo mapa-rotulo--suave" x="350" y="250" text-anchor="middle">${esc(r.praca)}</text>
+            <circle class="mapa-pulso" cx="420" cy="150" r="14"/>
+            <path class="mapa-pin" d="M420 150c-13-17-21-27-21-39a21 21 0 1 1 42 0c0 12-8 22-21 39z"/>
+            <circle class="mapa-pin-miolo" cx="420" cy="111" r="7"/>
+            <text class="mapa-rotulo mapa-rotulo--forte" x="452" y="96">${esc(r.escritorio)}</text>
+          </svg>`;
+}
+
 // ------------------------------------------------------------------ blocos de cada ponto
 // Mesmo esqueleto nas duas versões: foto + rótulo + título + intro + bloco do ponto.
 const blocos = {
@@ -40,8 +75,9 @@ ${p.contadores.map((c) => `              <div class="contador">
               <p class="selo" data-selo>${esc(p.selo)}</p>
             </div>`,
     semErros: (p) => `
-            <ul class="areas" data-revelar="grupo">
-${p.areas.map((a) => `              <li>
+            <ul class="areas-cards" data-revelar="grupo">
+${p.areas.map((a) => `              <li class="card-area">
+                <span class="card-icone">${icone(a.icone)}</span>
                 <h3>${esc(a.nome)}</h3>
                 <p>${esc(a.texto)}</p>
               </li>`).join('\n')}
@@ -135,6 +171,29 @@ async function pagina(nomeVersao, c) {
     </section>`;
   }).join('\n');
 
+  const l = comum.localizacao;
+  const localizacao = `
+    <!-- ====== LOCALIZAÇÃO (igual nas duas versões) ====== -->
+    <section class="ponto ponto--local" id="localizacao" aria-labelledby="localizacao-titulo">
+      <div class="container ponto-grade">
+        <figure class="mapa" data-revelar data-mapa>
+          ${mapa(l)}
+          <figcaption>${esc(l.legenda)}</figcaption>
+        </figure>
+        <div class="ponto-texto">
+          <p class="ponto-rotulo" data-revelar>${esc(l.rotulo)}</p>
+          <h2 id="localizacao-titulo" data-titulo>${esc(l.titulo)}</h2>
+          <p class="ponto-intro" data-revelar>${esc(l.intro)}</p>
+          <dl class="dados" data-revelar="grupo">
+${l.dados.map((d) => `            <div><dt>${esc(d.termo)}</dt><dd>${esc(d.valor)}${d.marca ? ` <span class="etiqueta">${esc(d.marca)}</span>` : ''}</dd></div>`).join('\n')}
+          </dl>
+          <div data-revelar>
+            <button class="btn btn-contorno-escuro" type="button" data-aviso-contato="${esc(l.aviso)}">${esc(l.botao)}</button>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
   return `<!DOCTYPE html>
 <!-- GERADO por fonte/montar.mjs a partir de fonte/conteudo.mjs. Não edite aqui: edite o conteúdo e rode npm run build. -->
 <html lang="pt-BR" class="v-${nomeVersao}">
@@ -184,12 +243,20 @@ ${comum.nav.map((l) => `        <a href="${l.href}">${esc(l.texto)}</a>`).join('
         <span class="capa-veu"></span>
       </div>
       <div class="container capa-inner">
-        <h1 id="capa-titulo" data-titulo>${esc(comum.capa.titulo)}</h1>
-        <p class="capa-sub" data-revelar>${esc(comum.capa.sub)}</p>
-        <div class="capa-acoes" data-revelar="grupo">
-          <a class="btn btn-principal" href="${comum.capa.botao.href}" data-magnetico>${esc(comum.capa.botao.texto)}</a>
-          <a class="btn btn-contorno" href="${comum.capa.link.href}">${esc(comum.capa.link.texto)}</a>
+        <div class="capa-texto">
+          <h1 id="capa-titulo" data-titulo>${esc(comum.capa.titulo)}</h1>
+          <p class="capa-sub" data-revelar>${esc(comum.capa.sub)}</p>
+          <div class="capa-acoes" data-revelar="grupo">
+            <a class="btn btn-principal" href="${comum.capa.botao.href}" data-magnetico>${esc(comum.capa.botao.texto)}</a>
+            <a class="btn btn-contorno" href="${comum.capa.link.href}">${esc(comum.capa.link.texto)}</a>
+          </div>
         </div>
+        <figure class="capa-retrato" data-retrato data-inclinar>
+          <div class="capa-retrato-moldura">
+            ${img('advogado', ' fetchpriority="high"')}
+          </div>
+          <figcaption>${esc(comum.capa.legenda)}</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -200,6 +267,7 @@ ${comum.faixa.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
       </ul>
     </div>
 ${secoes}
+${localizacao}
   </main>
 
   <footer class="rodape">

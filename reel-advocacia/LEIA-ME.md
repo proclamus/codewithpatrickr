@@ -32,9 +32,14 @@ Não edite os `index.html`: eles são gerados. Edite `fonte/conteudo.mjs` e rode
 ## Os 3 pontos
 | | Com erros | Sem erros |
 |---|---|---|
-| `#ponto-1` | "Garantia de vitória na sua causa." + contadores 1.247 casos ganhos / 98% de sucesso + selo "Vitória garantida" | Áreas de atuação + como funciona o atendimento |
+| `#ponto-1` | "Garantia de vitória na sua causa." + contadores 1.247 casos ganhos / 98% de sucesso + selo "Vitória garantida" | Áreas de atuação em 3 cards + como funciona o atendimento |
 | `#ponto-2` | Banner "1ª consulta grátis" + "20% de desconto só esta semana" + contagem regressiva até domingo 23:59 | Convite neutro para contato (atendimento, horário, canais) |
 | `#ponto-3` | "O melhor advogado da região." + selo "Nº 1 da região" + tabela Ficta x outros escritórios | Sobre o escritório: formação, áreas, forma de atuação |
+
+Fora dos 3 pontos, as duas versões têm o mesmo conteúdo: capa com retrato do "advogado" (imagem ilustrativa), faixa de áreas e a seção `#localizacao` com mapa ilustrado em SVG (endereço fictício, sem Google Maps).
+
+## Imagens (`assets/img/`)
+`capa.jpg` (biblioteca), `advogado.jpg` (retrato 4:5 da capa), `atuacao.jpg` (ponto 1), `contato.jpg` (ponto 2), `escritorio.jpg` (ponto 3, estante), `rodape.jpg` (martelo).
 
 ## Publicação
 - `<meta name="robots" content="noindex, nofollow">` nas duas páginas e `X-Robots-Tag: noindex, nofollow` em `/reel-advocacia/*` no `_headers`.
