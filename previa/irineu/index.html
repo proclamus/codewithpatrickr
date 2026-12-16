@@ -10,13 +10,13 @@
   <!-- Redesign conceitual, não oficial: fora do Google (o _headers manda o mesmo em X-Robots-Tag para /previa/*) -->
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="theme-color" content="#121110">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" as="image" href="img/retrato-capa-800.webp" imagesrcset="img/retrato-capa-480.webp 480w, img/retrato-capa-800.webp 800w" imagesizes="(min-width: 960px) 420px, 78vw" type="image/webp" fetchpriority="high">
 
   <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="motion.css?v=1">
   <link rel="stylesheet" href="cena.css?v=1">
   <script src="motion-gate.js?v=1"></script>
@@ -28,6 +28,7 @@
   <header class="topo" data-header>
     <div class="container topo__linha">
       <a class="marca" href="#inicio" aria-label="Irineu Advocacia, início">
+        <svg class="marca__simbolo" viewBox="0 0 40 40" aria-hidden="true"><path d="M8.5 35V18.5a11.5 11.5 0 0 1 23 0V35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 35.2h30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path fill="currentColor" d="M15 13.2h10v1.7h-3.6v14.5H25v1.7H15v-1.7h3.6V14.9H15z"/></svg>
         <span class="marca__nome">Irineu<small>Advocacia bancária</small></span>
       </a>
       <nav class="topo__nav" aria-label="Seções">
@@ -300,6 +301,7 @@
     <div class="container rodape__grade">
       <div>
         <a class="marca marca--rodape" href="#inicio">
+            <svg class="marca__simbolo" viewBox="0 0 40 40" aria-hidden="true"><path d="M8.5 35V18.5a11.5 11.5 0 0 1 23 0V35" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 35.2h30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path fill="currentColor" d="M15 13.2h10v1.7h-3.6v14.5H25v1.7H15v-1.7h3.6V14.9H15z"/></svg>
             <span class="marca__nome">Irineu<small>Advocacia bancária</small></span>
         </a>
         <p>Dr. Irineu · OAB/RJ</p>
@@ -326,7 +328,7 @@
   <script src="/vendor/ScrollTrigger.min.js?v=3.15.0" defer></script>
   <script src="/vendor/SplitText.min.js?v=3.15.0" defer></script>
   <script src="/vendor/lenis.min.js?v=3.15.0" defer></script>
-  <script src="cena.js?v=1" defer></script>
+  <script src="cena.js?v=2" defer></script>
   <script src="motion.js?v=1" defer></script>
   <script src="script.js?v=1" defer></script>
 </body>

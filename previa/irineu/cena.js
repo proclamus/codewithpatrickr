@@ -53,7 +53,8 @@
     if (!v) return {};
     try { return JSON.parse(v); } catch (e) { console.error('[cena] JSON inválido em data-de/data-para:', v); return {}; }
   }
-  function movel() { return window.matchMedia('(max-width: 767px)').matches; }
+  // até 899px a capa fica empilhada (foto em cima, texto embaixo): usa a versão de celular da cena
+  function movel() { return window.matchMedia('(max-width: 899px)').matches; }
 
   /* ---------------------------------------------------------------- camadas */
   function attr(el, nome) { // no celular, data-x-mobile tem prioridade
