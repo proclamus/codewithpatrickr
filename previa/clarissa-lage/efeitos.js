@@ -40,11 +40,32 @@
         });
     }
 
+    // Celular e tablet: sem a pilha da capa; cada card de área é "distribuído" na mesa
+    // quando entra na tela (roda uma vez, sem depender da rolagem contínua)
+    var observaCartas = null;
+    function distribuirNoCelular() {
+        raiz.classList.add('cartas-celular');
+        if (observaCartas || !('IntersectionObserver' in window)) return;
+        observaCartas = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                e.target.classList.add('dada');
+                observaCartas.unobserve(e.target);
+            });
+        }, { rootMargin: '0px 0px -12% 0px', threshold: 0.2 });
+        Array.prototype.forEach.call(grade.children, function (card) {
+            // na grade de 2 colunas, o da direita sai um tiquinho depois
+            card.style.setProperty('--col', card.offsetLeft > grade.offsetWidth / 3 ? 1 : 0);
+            observaCartas.observe(card);
+        });
+    }
+
     function medirVoo() {
         voo = null;
         raiz.classList.remove('voo-ativo');
         if (!cartas.length) return;
-        if (!largo.matches) { camada.hidden = true; return; }
+        if (!largo.matches) { camada.hidden = true; distribuirNoCelular(); return; }
+        raiz.classList.remove('cartas-celular');
         camada.hidden = false;
         raiz.classList.add('voo-ativo');
         grade.classList.add('visivel'); // a grade não faz a revelação própria: quem chega são os cartões
