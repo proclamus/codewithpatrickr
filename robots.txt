@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /projetos/comunidade-streamers
 Disallow: /previa/
+# Prévia da Dra. Clarissa Lage: liberada de propósito para o Google ler o noindex (página + X-Robots-Tag)
+Allow: /previa/clarissa-lage/
 
 Sitemap: https://patrickribeirodev.com.br/sitemap.xml

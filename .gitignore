@@ -21,4 +21,9 @@ img/patrick.*
 
 # Local
 .claude/settings.local.json
+# Skills locais (o Pages publicaria a pasta inteira em patrickribeirodev.com.br/.claude/...)
+.claude/skills/
 my-video/
+
+# Prévia Clarissa Lage: fotos e postagens originais (a página usa os WebP de previa/clarissa-lage/img/)
+assets/projetos/clarissa-lage/
