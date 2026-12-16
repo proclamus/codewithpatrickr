@@ -127,7 +127,7 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem); }
 .secao-intro { color: var(--suave); margin-top: 1.1rem; font-size: 1.08rem; }
 
 /* 1. Capa */
-.capa { padding-block: 2.5rem 4.5rem; overflow: hidden; }
+.capa-fixa { padding-block: 2.5rem 4.5rem; overflow: hidden; }
 .capa-grade { display: grid; gap: 1.75rem; grid-template-areas: "topo" "foto" "corpo"; }
 .capa-topo { grid-area: topo; }
 .capa-foto { grid-area: foto; }
@@ -148,7 +148,7 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem); }
 .capa-foto img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; }
 
 @media (min-width: 960px) {
-    .capa { padding-block: 3.5rem 6rem; }
+    .capa-fixa { padding-block: 3.5rem 6rem; }
     .capa-grade {
         grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
         grid-template-areas: "topo foto" "corpo foto";
@@ -159,6 +159,27 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem); }
     .capa-topo { align-self: end; padding-top: 3rem; }
     .capa-corpo { align-self: start; }
     .capa-foto { max-width: 34rem; justify-self: end; width: 100%; }
+}
+
+/* Cartões que voam da capa para as áreas (só desktop, com movimento). O efeitos.js cria uma
+   cópia do topo de cada card de área (ícone + nome), empilha ao lado da foto e, ao rolar,
+   desce a pilha e encaixa cada uma no card real, que só aparece quando ela pousa. */
+main { position: relative; }
+.cartas { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 20; pointer-events: none; }
+.carta { position: absolute; left: 0; top: 0; transform-origin: 50% 50%; }
+.carta-in { height: 100%; overflow: hidden; }
+.carta-in::before { /* sombra de papel na pilha, some quando o cartão pousa */
+    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    box-shadow: 0 24px 44px -24px rgba(20, 18, 16, .5), 0 2px 8px -4px rgba(20, 18, 16, .2);
+    opacity: var(--sombra-o, 1);
+}
+.voo-ativo [data-cards-areas] > .card { visibility: hidden; opacity: 1 !important; transform: none !important; }
+.voo-ativo [data-cards-areas].pousou > .card { visibility: visible; }
+.mov .carta-in { opacity: 0; translate: 0 -46px; }
+.mov.entrou .carta-in, .mov.mov-pronto .carta-in {
+    opacity: 1; translate: 0 0;
+    transition: opacity .5s, translate .9s cubic-bezier(.34, 1.4, .64, 1);
+    transition-delay: calc(.7s + (3 - var(--n, 0)) * 120ms);
 }
 
 /* 2. Áreas */
@@ -282,16 +303,38 @@ h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.1rem); }
 .conteudos-topo > div { max-width: 40rem; }
 .conteudos-topo .btn svg { width: 1.1rem; height: 1.1rem; }
 .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 20rem); justify-content: center; }
-.post { position: relative; display: block; border-radius: var(--raio); overflow: hidden; border: 1px solid var(--linha); box-shadow: 0 10px 30px -22px rgba(20, 18, 16, .45); transition: box-shadow .35s, translate .35s var(--suave-ease); }
-.post img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: scale .6s var(--suave-ease); }
+.posts > li { perspective: 1000px; }
+.post {
+    position: relative; display: block; border-radius: var(--raio); overflow: hidden; border: 1px solid var(--linha);
+    box-shadow: 0 10px 30px -22px rgba(20, 18, 16, .45);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: box-shadow .35s, translate .35s var(--suave-ease), transform .6s var(--suave-ease);
+}
+.post.inclinando { transition: box-shadow .35s, translate .35s var(--suave-ease), transform .12s linear; }
+.post img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: scale .7s var(--suave-ease); }
+/* hover: moldura mostarda que se fecha por dentro + brilho que segue o cursor */
+.post::before {
+    content: ''; position: absolute; inset: .6rem; z-index: 2; pointer-events: none;
+    border: 1px solid var(--mostarda); border-radius: calc(var(--raio) - 6px);
+    opacity: 0; scale: 1.05; transition: opacity .35s, scale .55s var(--suave-ease);
+}
+.post::after {
+    content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .32), transparent 55%);
+    opacity: 0; transition: opacity .35s;
+}
+.post:hover::before, .post:focus-visible::before { opacity: 1; scale: 1; }
+.post:hover::after { opacity: 1; }
 .post-ver {
+    z-index: 3; display: inline-flex; align-items: center; gap: .4rem;
     position: absolute; left: .75rem; bottom: .75rem;
     background: var(--preto); color: var(--claro); font-size: .8rem; font-weight: 600;
     padding: .45rem .8rem; border-radius: 999px;
     opacity: 0; translate: 0 6px; transition: opacity .3s, translate .3s var(--suave-ease);
 }
 .post:hover, .post:focus-visible { box-shadow: var(--sombra); translate: 0 -3px; }
-.post:hover img { scale: 1.03; }
+.post-ver svg { width: 1rem; height: 1rem; }
+.post:hover img { scale: 1.06; }
 .post:hover .post-ver, .post:focus-visible .post-ver { opacity: 1; translate: 0 0; }
 @media (hover: none) { .post-ver { opacity: 1; translate: 0 0; } }
 @media (min-width: 640px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); justify-content: stretch; } }
