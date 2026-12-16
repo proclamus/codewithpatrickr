@@ -92,6 +92,14 @@
     'clip': { clipPath: 'inset(0% 0% 100% 0%)' }
   };
 
+  // data-anim-delay-mobile: no celular/tablet (até 899px) a capa fica empilhada e o texto só
+  // aparece depois de rolar; ali a espera da abertura do desktop deixaria o texto lento
+  var estreito = window.matchMedia('(max-width: 899px)').matches;
+  function atraso(el) {
+    var m = estreito ? el.getAttribute('data-anim-delay-mobile') : null;
+    return num(m !== null ? m : el.getAttribute('data-anim-delay'), 0);
+  }
+
   function revelar() {
     $$('[data-anim]').forEach(function (el) {
       var de = DE[el.getAttribute('data-anim')] || DE['fade-up'];
@@ -99,7 +107,7 @@
       gsap.set(el, { opacity: 1 }); // o CSS escondeu; quem esconde agora é o from()
       gsap.from(emSequencia ? el.children : el, Object.assign({}, de, {
         duration: num(el.getAttribute('data-anim-duracao'), 0.9),
-        delay: num(el.getAttribute('data-anim-delay'), 0),
+        delay: atraso(el),
         stagger: emSequencia ? num(el.getAttribute('data-anim-stagger'), 0.08) : 0,
         ease: 'power3.out',
         scrollTrigger: { trigger: el, start: 'top 88%', once: true }
@@ -130,7 +138,7 @@
           return gsap.from(self[cfg.mask], {
             yPercent: 110,
             duration: num(el.getAttribute('data-anim-duracao'), 1),
-            delay: num(el.getAttribute('data-anim-delay'), 0),
+            delay: atraso(el),
             ease: 'expo.out',
             stagger: cfg.stagger,
             scrollTrigger: { trigger: el, start: 'top 88%', once: true }
