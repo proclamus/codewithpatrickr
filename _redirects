@@ -1,4 +1,9 @@
 /whatsapp   https://wa.me/5521973002356?text=Oi%20Patrick%21%20Vim%20pelo%20Instagram%20e%20quero%20saber%20mais%20sobre%20seu%20trabalho.   302
 /whatsapp/  https://wa.me/5521973002356?text=Oi%20Patrick%21%20Vim%20pelo%20Instagram%20e%20quero%20saber%20mais%20sobre%20seu%20trabalho.   302
-/previa/batista-sousa   /previa/irineu/   301
-/previa/batista-sousa/*   /previa/irineu/:splat   301
+/previa/batista-sousa   /vitrine/irineu/   301
+/previa/batista-sousa/*   /vitrine/irineu/:splat   301
+# Vitrines que moraram em /previa/ (links antigos continuam funcionando)
+/previa/irineu   /vitrine/irineu/   301
+/previa/irineu/*   /vitrine/irineu/:splat   301
+/previa/advocacia-vitrine   /vitrine/lins-prado/   301
+/previa/advocacia-vitrine/*   /vitrine/lins-prado/:splat   301

@@ -15,10 +15,17 @@
   Cross-Origin-Resource-Policy: same-origin
   ! Access-Control-Allow-Origin
 
-# Prévias de site para clientes: só para quem recebe o link, fora do Google e sem cache.
+# Prévias de site para clientes e leads: só para quem recebe o link, fora do Google e sem cache.
 # A CSP global sai daqui (ela só libera iframe do YouTube) e vale a <meta> CSP de cada prévia,
 # que pode liberar um mapa do Google. O X-Frame-Options: DENY do bloco /* continua valendo.
 /previa/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  ! Content-Security-Policy
+
+# Vitrines (sites conceituais com escritório e pessoas fictícias): abertas por link, fora do Google.
+# A CSP global sai daqui (o font-src dela só libera o Google Fonts e as vitrines usam fontes próprias);
+# vale a <meta> CSP de cada página, que é restrita a 'self'.
+/vitrine/*
   X-Robots-Tag: noindex, nofollow, noarchive
   ! Content-Security-Policy
 

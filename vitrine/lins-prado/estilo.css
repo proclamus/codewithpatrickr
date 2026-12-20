@@ -101,7 +101,7 @@ em { font-family: var(--f-display); font-style: italic; font-weight: 400; color:
     radial-gradient(60% 60% at 85% 30%, rgba(216, 54, 30, .08), transparent 70%),
     var(--papel);
 }
-.capa__titulo { margin-top: 1.25rem; font: 800 clamp(3.4rem, min(8.4vw, 15svh), 9.5rem)/.86 var(--f-display); letter-spacing: -.035em; }
+.capa__titulo { margin-top: 1.25rem; font: 800 clamp(3.4rem, min(7vw, 14svh), 8.5rem)/.86 var(--f-display); letter-spacing: -.035em; }
 .capa__titulo .linha { display: block; }
 .capa__titulo em { font-size: 1.04em; letter-spacing: -.02em; }
 .capa__sub { margin-top: 1.5rem; max-width: 32rem; font-size: 1.12rem; color: var(--tinta-suave); }
@@ -149,9 +149,10 @@ em { font-family: var(--f-display); font-style: italic; font-weight: 400; color:
 /* palco da cena */
 .capa.cena-ativa { display: block; height: 100svh; padding: 0; }
 .cena-ativa .capa__texto {
-  position: absolute; z-index: 3; left: var(--lado); top: calc(var(--header) + 4vh);
-  width: min(56rem, 52vw);
+  position: absolute; z-index: 3; left: 6vw; top: var(--header); bottom: 4svh; width: 42vw;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
 }
+.so-mobile { display: none; }
 .cena-ativa .doc {
   position: absolute; inset: 0; z-index: 2; padding-top: var(--header);
   display: grid; place-content: center; transform: none;
@@ -169,11 +170,12 @@ em { font-family: var(--f-display); font-style: italic; font-weight: 400; color:
   .capa__titulo { font-size: clamp(3.1rem, 15vw, 4.4rem); }
   .doc__tela { aspect-ratio: 9 / 14; }
   .carimbo { right: 8%; bottom: 8%; padding: .7rem 1.1rem; font-size: 1.7rem; border-width: 4px; }
-  .cena-ativa .capa__texto { top: calc(var(--header) + 1.5rem); width: auto; right: var(--lado); }
+  .so-desktop { display: none; } .so-mobile { display: inline; }
+  .cena-ativa .capa__texto { left: var(--lado); top: calc(var(--header) + 1.5rem); bottom: auto; width: auto; right: var(--lado); display: block; }
   .cena-ativa .capa__sub { font-size: 1rem; margin-top: 1rem; }
   .cena-ativa .capa__acoes { margin-top: 1.25rem; }
-  .cena-ativa .doc { padding-top: calc(var(--header) + .5rem); align-content: start; }
-  .cena-ativa .doc__folha { width: min(84vw, calc((100svh - var(--header) - 7rem) * 9 / 14)); }
+  .cena-ativa .doc { padding-top: var(--header); padding-bottom: 2rem; align-content: center; }
+  .cena-ativa .doc__folha { width: min(84vw, calc((100svh - var(--header) - 5rem) * 9 / 14)); }
   .cena-ativa .capa__fecho { bottom: 2.5svh; font-size: 1.15rem; }
 }
 

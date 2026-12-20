@@ -448,7 +448,7 @@ address { font-style: normal; }
 @media (min-width: 900px) { .zap__texto { display: block; } }
 @media (prefers-reduced-motion: reduce) { .zap__bola::after, .mapa__pin::after { animation: none; } }
 
-/* Prévia em /previa/irineu/: posições do mapa (antes em style="", que a CSP sem 'unsafe-inline' bloqueia) */
+/* Vitrine em /vitrine/irineu/: posições do mapa (antes em style="", que a CSP sem 'unsafe-inline' bloqueia) */
 .mapa__ponto--barcas { left: 26.8%; top: 38%; }
 .mapa__pin--escritorio { left: 73.2%; top: 73.9%; }
 
