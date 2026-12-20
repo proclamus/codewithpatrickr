@@ -1,0 +1,40 @@
+/* cena.css — base das cenas do cena.js. A composição de cada cena fica no CSS do site. */
+
+[data-cena] {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Poster: 1º frame (ou o mais bonito) em <img>, com width/height. É o que o Google,
+   quem está sem JS e quem pediu "reduzir movimento" veem. O canvas cobre quando estiver pronto. */
+[data-cena] [data-cena-poster],
+[data-cena] [data-cena-canvas] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+[data-cena] [data-cena-canvas] { opacity: 0; transition: opacity .3s ease; }
+[data-cena] [data-cena-canvas].pronto { opacity: 1; }
+
+/* Camadas só reservam a GPU enquanto a cena está ativa */
+.cena-ativa [data-camada] { will-change: transform, opacity; }
+
+/* Assets de camada exportados no MESMO tamanho de prancheta: empilham alinhados com inset:0 */
+[data-cena] .camada-cheia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cena] [data-cena-canvas] { display: none; }
+}
