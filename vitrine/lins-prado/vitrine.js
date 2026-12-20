@@ -94,7 +94,7 @@
         // a seção fica presa enquanto a rota anda (melhor para gravar)
         var preso = ScrollTrigger.create({ trigger: secao, pin: true, end: '+=90%',
           start: function () { return secao.offsetHeight > window.innerHeight - 90 ? 'top 70px' : 'center 54%'; } });
-        var st = ScrollTrigger.create({ trigger: mapa, start: function () { return preso.start - window.innerHeight * 0.15; }, end: function () { return preso.end; },
+        var st = ScrollTrigger.create({ trigger: mapa, start: function () { return preso.start + window.innerHeight * 0.04; }, end: function () { return preso.end; },
           animation: tl, scrub: 0.6 });
         return function () { st.kill(); preso.kill(); };
       });
