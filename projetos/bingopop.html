@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; form-action 'none'; frame-src 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>BingoPop | Projeto — Patrick Ribeiro</title>
-    <meta name="description" content="BingoPop — jogo de bingo casual no navegador, com cartelas configuráveis, sorteador embutido e temas visuais.">
-    <meta property="og:title" content="BingoPop | Projeto — Patrick Ribeiro">
-    <meta property="og:description" content="BingoPop — jogo de bingo casual no navegador, com cartelas configuráveis, sorteador embutido e temas visuais.">
+    <title>Bingo Tick | Projeto — Patrick Ribeiro</title>
+    <meta name="description" content="Bingo Tick: bingo de festa no navegador, com a cartela no celular, telão na TV e modo caos.">
+    <meta property="og:title" content="Bingo Tick | Projeto — Patrick Ribeiro">
+    <meta property="og:description" content="Bingo Tick: bingo de festa no navegador, com a cartela no celular, telão na TV e modo caos.">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -44,18 +44,19 @@
     <!-- ====== HERO ====== -->
     <section class="proj-hero reveal">
         <span class="proj-eyebrow">// projeto próprio · game</span>
-        <h1 class="proj-title">Bingo<span class="accent">Pop</span></h1>
-        <p class="proj-lead">Jogo de <strong>bingo casual</strong> publicado no Itch.io. Nasceu de uma necessidade prática — jogar bingo em família sem depender de cartela de papel — e virou um jogo completo, com sorteador embutido, cartelas configuráveis e temas visuais.</p>
+        <h1 class="proj-title">Bingo <span class="accent">Tick</span></h1>
+        <p class="proj-lead">Jogo de <strong>bingo de festa</strong> publicado no Itch.io. Nasceu pra jogar bingo em família sem depender de cartela de papel e virou um jogo online: cada um com a cartela no celular e a TV como telão.</p>
 
         <div class="proj-tags">
             <span class="proj-tag">JavaScript</span>
+            <span class="proj-tag">WebRTC</span>
             <span class="proj-tag">HTML5</span>
             <span class="proj-tag">Game</span>
             <span class="proj-tag">Itch.io</span>
         </div>
 
         <div class="proj-actions">
-            <a href="https://codewithpatrickr.itch.io/bingopop" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <a href="https://soupatrick.itch.io/bingo-tick" target="_blank" rel="noopener noreferrer" class="btn-primary">
                 Jogar no Itch.io
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="btn-icon"><path d="M7 17L17 7M7 7h10v10"/></svg>
             </a>
@@ -68,9 +69,9 @@
     <!-- ====== SOBRE ====== -->
     <section class="proj-section reveal">
         <h2><span class="num">01</span>Sobre o projeto</h2>
-        <p>O BingoPop cobre os dois lados da mesa. Quem organiza usa o <strong>sorteador</strong>, que sorteia as bolas sem repetição e mantém o histórico visível. Quem joga usa as <strong>cartelas</strong>, marcando os números com um toque.</p>
-        <p>Tudo é configurável antes de começar: número máximo do sorteio, quantos números cabem na cartela, quantas cartelas jogar ao mesmo tempo, o critério de vitória e o tema visual. Isso permite desde um bingo tradicional de 90 bolas até variações mais rápidas.</p>
-        <p>A detecção de vitória acompanha o critério escolhido (linha, coluna ou cartela cheia) e dispara a tela de BINGO automaticamente — ninguém precisa conferir na mão.</p>
+        <p>Uma pessoa cria a sala e a galera entra pelo <strong>QR code</strong> ou pelo código de 4 letras, sem instalar nada e sem cadastro. O jogo sorteia sozinho, ou alguém vira o sorteador.</p>
+        <p>Cada um marca os próprios números. Quando alguém aperta BINGO, o jogo <strong>confere na hora</strong>, então ninguém precisa validar cartela no olho.</p>
+        <p>Os aparelhos conversam direto entre si, por WebRTC. Quem criou a sala comanda a partida, e o jogo não precisa de banco de dados.</p>
     </section>
 
     <!-- ====== FUNCIONALIDADES ====== -->
@@ -78,28 +79,28 @@
         <h2><span class="num">02</span>O que o jogo entrega</h2>
         <ul class="proj-features">
             <li class="proj-feature">
-                <h3>Cartelas configuráveis</h3>
-                <p>Número máximo do sorteio, quantidade de números e de cartelas definidos antes de jogar.</p>
+                <h3>Salas de até 30 pessoas</h3>
+                <p>Entrada por QR code ou código, direto no navegador.</p>
             </li>
             <li class="proj-feature">
-                <h3>Sorteador embutido</h3>
-                <p>Sorteia sem repetir e mantém o histórico das bolas já chamadas na tela.</p>
+                <h3>Modo telão</h3>
+                <p>A TV mostra a bola da vez, o painel de números e quem está na sala.</p>
             </li>
             <li class="proj-feature">
-                <h3>Múltiplas cartelas</h3>
-                <p>Jogue com várias cartelas simultâneas, como no bingo de verdade.</p>
+                <h3>Conferência na hora</h3>
+                <p>Apertou BINGO, o jogo valida. Bingo falso custa duas bolas sem gritar.</p>
             </li>
             <li class="proj-feature">
-                <h3>Critérios de vitória</h3>
-                <p>Linha, coluna ou cartela cheia — escolhido na configuração.</p>
+                <h3>Modo caos</h3>
+                <p>Poderes pra atrapalhar os amigos: congelar, fumaça, bagunça, ímã e outros.</p>
             </li>
             <li class="proj-feature">
-                <h3>Temas visuais</h3>
-                <p>Mapas com paletas diferentes para variar a cara do jogo.</p>
+                <h3>Regras do seu jeito</h3>
+                <p>Total de bolas, números por cartela, até 4 cartelas e ritmo do sorteio.</p>
             </li>
             <li class="proj-feature">
-                <h3>Detecção automática</h3>
-                <p>O jogo identifica o bingo sozinho e comemora — sem conferência manual.</p>
+                <h3>Português e inglês</h3>
+                <p>A troca de idioma fica no menu do jogo.</p>
             </li>
         </ul>
     </section>
@@ -112,31 +113,27 @@
 
         <div class="proj-gallery">
             <figure class="shot">
-                <img src="../assets/projetos/bingopop/config.png" alt="Menu de configuração do BingoPop">
-                <figcaption>Configuração — sorteio, cartelas, ordenação e tema</figcaption>
+                <img src="../assets/projetos/bingopop/tick-telao.webp" alt="Telão do Bingo Tick com a bola 14 e o painel de números">
+                <figcaption>Telão: bola da vez e painel de números</figcaption>
             </figure>
             <figure class="shot">
-                <img src="../assets/projetos/bingopop/cartela.png" alt="Cartela em jogo no tema selva">
-                <figcaption>Cartela em jogo — marcação com um toque</figcaption>
+                <img src="../assets/projetos/bingopop/tick-celulares.webp" alt="Três celulares: cartela, modo caos e vitória">
+                <figcaption>Celulares: cartela, modo caos e vitória</figcaption>
             </figure>
             <figure class="shot">
-                <img src="../assets/projetos/bingopop/sorteador.png" alt="Tela do sorteador de bolas">
-                <figcaption>Sorteador — bola atual e histórico</figcaption>
+                <img src="../assets/projetos/bingopop/tick-entrar.webp" alt="Sala do Bingo Tick com QR code e código">
+                <figcaption>Sala: entrada por QR code ou código</figcaption>
             </figure>
             <figure class="shot">
-                <img src="../assets/projetos/bingopop/vitoria.png" alt="Tela de vitória com bingo completo">
-                <figcaption>Detecção automática do bingo</figcaption>
-            </figure>
-            <figure class="shot">
-                <img src="../assets/projetos/bingopop/multicartelas.png" alt="Várias cartelas simultâneas em outro tema">
-                <figcaption>Múltiplas cartelas e tema alternativo</figcaption>
+                <img src="../assets/projetos/bingopop/tick-vitoria.webp" alt="Telão mostrando a cartela de quem fez uma linha">
+                <figcaption>Prêmio conferido pelo jogo</figcaption>
             </figure>
         </div>
     </section>
 
     <nav class="proj-nav-footer">
         <a href="../portfolio/index.html#publicacoes" class="btn-outline">← Todos os projetos</a>
-        <a href="https://codewithpatrickr.itch.io/bingopop" target="_blank" rel="noopener noreferrer" class="btn-outline">Jogar no Itch.io →</a>
+        <a href="https://soupatrick.itch.io/bingo-tick" target="_blank" rel="noopener noreferrer" class="btn-outline">Jogar no Itch.io →</a>
     </nav>
 
 </div>

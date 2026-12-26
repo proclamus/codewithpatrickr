@@ -1,0 +1,77 @@
+/* Página /jogos e /vim-do-bingo. Só o que o home.css não tem; cores e medidas vêm dos tokens dele.
+   Sem JS: as páginas não têm script nenhum. */
+.pagina-jogos { padding-bottom: 0; }
+.topo-volta { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: .95rem; color: var(--cinza-texto); }
+.topo-volta:hover { color: var(--navy); text-decoration: underline; }
+
+.jogos-topo { padding-block: clamp(28px, 6vw, 64px) clamp(28px, 4vw, 44px); }
+.jogos-topo h1 { max-width: 16ch; }
+.jogos-topo .secao-sub { margin-top: 18px; max-width: 44ch; }
+
+/* ── Bingo ── */
+.bingo { padding-block: clamp(20px, 4vw, 56px) clamp(36px, 5vw, 56px); }
+.bingo-grid { display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center; }
+.bingo-capa img { width: 100%; border-radius: var(--r); }
+.bingo-passos { list-style: none; counter-reset: passo; margin: 22px 0 28px; display: grid; gap: 12px; }
+.bingo-passos li { counter-increment: passo; position: relative; padding-left: 44px; min-height: 32px; display: flex; align-items: center; color: var(--branco); }
+.bingo-passos li::before {
+    content: counter(passo); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--branco); color: var(--navy); font-family: var(--display); font-weight: 800;
+}
+.bingo .btn { min-height: 60px; font-size: 1.1rem; padding-left: 28px; }
+.bingo-festa { margin-top: 22px; }
+.bingo-festa a { color: var(--branco); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 10px; }
+.bingo-festa a:hover { color: var(--rosa-vivo); }
+
+/* ── Os outros jogos ── */
+.jogos-lista { list-style: none; display: grid; grid-template-columns: 1fr; gap: 22px; }
+.jogo { display: flex; flex-direction: column; border: 1px solid var(--borda); border-radius: var(--r); overflow: hidden; background: var(--branco); }
+.jogo > img { width: 100%; }
+.jogo-corpo { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 18px 20px 20px; }
+.jogo h3 { font-size: var(--t-2); font-weight: 800; margin-bottom: 4px; }
+.jogo-gente { color: var(--cinza-texto); font-size: .92rem; margin-top: 6px; }
+.jogo .btn { margin-top: auto; }
+.jogo-gente + .btn { margin-top: auto; }
+.jogo-gente { padding-bottom: 16px; }
+
+/* ── Apoio ── */
+.apoio { margin-inline: var(--inset); border-radius: var(--r-lg); background: var(--rosa-lavado); padding-block: clamp(30px, 5vw, 48px); }
+.apoio-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.apoio h2 { font-size: var(--t-3); margin-bottom: 6px; }
+.btn-contorno { border: 2px solid var(--navy); color: var(--navy); }
+.btn-contorno .seta { background: var(--navy); color: var(--branco); }
+.btn-contorno:hover { background: var(--branco); }
+.pagina-jogos .rodape { margin-top: clamp(28px, 5vw, 48px); }
+.pagina-jogos .rodape-sub a { color: var(--rosa-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── /vim-do-bingo ── */
+.vim { padding-block: clamp(28px, 6vw, 72px); }
+.vim h1 { font-size: var(--t-4); margin-bottom: 20px; }
+.vim-jogos { margin-top: 18px; }
+
+@media (min-width: 600px) {
+    .jogos-lista { grid-template-columns: 1fr 1fr; }
+    /* sete jogos em duas colunas: o último ocupa a linha inteira, deitado */
+    .jogo:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+    .jogo:last-child > img { width: 50%; }
+    .apoio-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+@media (min-width: 861px) {
+    .bingo-grid { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+}
+@media (min-width: 1024px) {
+    /* quatro em cima e três embaixo, sem sobrar buraco */
+    .jogos-lista { grid-template-columns: repeat(12, 1fr); }
+    .jogo { grid-column: span 3; }
+    .jogo:nth-child(n+5) { grid-column: span 4; }
+    .jogo:last-child { flex-direction: column; align-items: stretch; }
+    .jogo:last-child > img { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .btn, .btn .seta { transition: none; } }
+
+/* o marca-texto fica numa linha só e não cobre as pernas do g e do j da linha de cima */
+.pagina-jogos h1 { line-height: 1.2; }
+.pagina-jogos h1 mark { display: inline-block; white-space: nowrap; line-height: 1.08; }
+.vim .quem-texto > p + p { margin-top: 14px; }
+.vim .quem-botoes { margin-top: 24px; }
+@media (max-width: 599px) { .vim .quem-retrato { max-width: 190px; margin-bottom: 12px; } }

@@ -146,8 +146,8 @@
             'Flutter Android app that reminds you to drink water — daily goal, configurable reminders and 7-day history',
         'Timer Pomodoro para desktop com verificação ativa de foco e penalidade adaptativa':
             'Desktop Pomodoro timer with active focus checks and adaptive penalties',
-        'Jogo de bingo casual no navegador — cartelas configuráveis, sorteador embutido e temas visuais':
-            'Casual browser bingo game — configurable cards, built-in number caller and visual themes',
+        'Bingo de festa no navegador: cartela no celular, telão na TV e modo caos':
+            'Party bingo in the browser: your card on your phone, big screen on the TV and a chaos mode',
         'App utilitário para RPG de mesa — fichas, mapas, dados e grimório do mestre':
             'Utility app for tabletop RPGs — character sheets, maps, dice and a game master’s grimoire',
         'Plataforma de Comunidade para Streamers': 'Streamer Community Platform',
