@@ -995,3 +995,37 @@ code { font-family: var(--mono); }
     .section-label   { font-size: 0.7rem; letter-spacing: 2px; }
     .nav-logo        { font-size: 0.82rem; }
 }
+
+/* ============================
+   LANGUAGE TOGGLE (PT / EN)
+   ============================ */
+.nav-links { margin-left: auto; }
+.nav-actions { display: flex; align-items: center; gap: 10px; margin-left: 12px; }
+.lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px;
+    border: 1px solid var(--border-md);
+    border-radius: var(--r-pill);
+    background: transparent;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    font-weight: 700;
+    line-height: 1;
+}
+.lang-opt {
+    padding: 6px 10px;
+    border-radius: var(--r-pill);
+    color: var(--txt-muted);
+    transition: color var(--t) var(--ease), background var(--t) var(--ease);
+}
+.lang-toggle:not([data-current="en"]) .lang-opt[data-lang="pt"],
+.lang-toggle[data-current="en"] .lang-opt[data-lang="en"] {
+    background: var(--acento-bg);
+    color: var(--acento);
+}
+.lang-toggle:hover .lang-opt { color: var(--txt-sec); }
+.lang-toggle:hover:not([data-current="en"]) .lang-opt[data-lang="pt"],
+.lang-toggle:hover[data-current="en"] .lang-opt[data-lang="en"] { color: var(--acento-lt); }
+.lang-toggle:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
