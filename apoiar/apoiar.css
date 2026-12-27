@@ -1,0 +1,16 @@
+.apoiar { padding-block: clamp(28px, 6vw, 64px); }
+.apoiar .secao-sub { margin-top: 14px; }
+.pix { display: grid; gap: 20px; margin: 32px 0 26px; }
+.pix > div { border: 1px solid var(--borda); border-radius: var(--r-lg); padding: clamp(22px, 4vw, 34px); }
+.pix h2 { font-size: var(--t-2); margin-bottom: 14px; }
+.pix-passos { padding-left: 22px; margin-bottom: 22px; display: grid; gap: 6px; }
+.pix .btn { border: 0; cursor: pointer; font: inherit; font-weight: 600; min-height: 60px; font-size: 1.1rem; padding-inline: 28px; }
+.pix .btn[hidden] { display: none; }
+.pix-aviso { min-height: 1.6em; margin: 12px 0; font-weight: 600; color: var(--navy); }
+.pix-rotulo { display: block; font-size: .92rem; color: var(--cinza-texto); margin-bottom: 6px; }
+.pix-codigo { width: 100%; box-sizing: border-box; resize: none; border: 1px solid var(--borda); border-radius: 12px; padding: 12px; font: .92rem/1.5 ui-monospace, Consolas, monospace; color: var(--navy); background: var(--cinza-card); word-break: break-all; }
+.pix-qr img { display: block; width: 260px; max-width: 100%; height: auto; }
+.pix-qr p { color: var(--cinza-texto); font-size: .95rem; margin-top: 10px; }
+.apoiar-fora { margin-bottom: 10px; }
+.apoiar-fora a { color: var(--rosa-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 10px; }
+@media (min-width: 861px) { .pix { grid-template-columns: 1.4fr 1fr; } }

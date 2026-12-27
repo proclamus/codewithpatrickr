@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; frame-src 'none'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex">
+
+    <title>Apoiar os jogos do Patrick Ribeiro</title>
+    <meta name="description" content="Curtiu os jogos? Apoie com qualquer valor pelo Pix. Os jogos continuam de graça.">
+    <link rel="canonical" href="https://patrickribeirodev.com.br/apoiar/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://patrickribeirodev.com.br/apoiar/">
+    <meta property="og:site_name" content="Patrick Ribeiro">
+    <meta property="og:title" content="Curtiu os jogos? Me paga um café">
+    <meta property="og:description" content="Apoie com qualquer valor pelo Pix. Os jogos continuam de graça.">
+    <meta property="og:image" content="https://patrickribeirodev.com.br/jogos/img/og-jogos.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jogos pra jogar com a galera: capas do Bingo Tick, Stop Tick e outros jogos de navegador">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home.css?v=31">
+    <link rel="stylesheet" href="/jogos/jogos.css?v=1">
+    <link rel="stylesheet" href="/apoiar/apoiar.css?v=1">
+    <script src="/apoiar/apoiar.js?v=1" defer></script>
+</head>
+<body class="pagina-jogos">
+
+<header class="topo">
+    <div class="container topo-inner">
+        <a href="/" class="marca">Patrick Ribeiro</a>
+        <a href="/" class="topo-volta">Sites e sistemas</a>
+    </div>
+</header>
+
+<main>
+<section class="apoiar">
+    <div class="container">
+        <h1>Curtiu os jogos? <mark>Me paga um café</mark></h1>
+        <p class="secao-sub">Qualquer valor ajuda. É opcional: os jogos continuam de graça.</p>
+
+        <div class="pix">
+            <div class="pix-copiar">
+                <h2>Pix copia e cola</h2>
+                <ol class="pix-passos">
+                    <li>Copie o código.</li>
+                    <li>No app do banco, abra o Pix copia e cola.</li>
+                    <li>Cole, escolha o valor e confirme.</li>
+                </ol>
+                <button type="button" id="copiar" class="btn btn-acao" hidden>Copiar código Pix</button>
+                <p id="aviso" class="pix-aviso" role="status"></p>
+                <label for="codigo" class="pix-rotulo">Código Pix de Patrick Ribeiro</label>
+                <textarea id="codigo" class="pix-codigo" rows="6" readonly spellcheck="false">00020126580014br.gov.bcb.pix01361cd9be82-4bdf-4469-9f33-3ecff340b91f5204000053039865802BR5915PATRICK RIBEIRO6011SAO GONCALO62070503***63045AAC</textarea>
+            </div>
+            <div class="pix-qr">
+                <h2>Ou aponte a câmera</h2>
+                <img src="/apoiar/qr-pix.svg" alt="QR code do Pix de Patrick Ribeiro" width="260" height="260">
+                <p>Se a página estiver aberta em outra tela, leia o QR pelo app do banco.</p>
+            </div>
+        </div>
+
+        <p class="apoiar-fora">De fora do Brasil? <a href="https://soupatrick.itch.io/bingo-tick/donate" target="_blank" rel="noopener noreferrer">Apoie pelo itch.io</a></p>
+        <p><a href="/jogos/" class="link-rosa">Voltar pros jogos</a></p>
+    </div>
+</section>
+</main>
+
+</body>
+</html>
