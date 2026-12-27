@@ -51,21 +51,16 @@
 
 @media (min-width: 600px) {
     .jogos-lista { grid-template-columns: 1fr 1fr; }
-    /* sete jogos em duas colunas: o último ocupa a linha inteira, deitado */
-    .jogo:last-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
-    .jogo:last-child > img { width: 50%; }
+    /* oito jogos: pares, sem sobrar buraco. Mudou a quantidade? Confere aqui e no 1024px */
     .apoio-inner { flex-direction: row; align-items: center; justify-content: space-between; }
 }
 @media (min-width: 861px) {
     .bingo-grid { grid-template-columns: 1.05fr 1fr; gap: 48px; }
 }
 @media (min-width: 1024px) {
-    /* quatro em cima e três embaixo, sem sobrar buraco */
+    /* duas fileiras de quatro */
     .jogos-lista { grid-template-columns: repeat(12, 1fr); }
     .jogo { grid-column: span 3; }
-    .jogo:nth-child(n+5) { grid-column: span 4; }
-    .jogo:last-child { flex-direction: column; align-items: stretch; }
-    .jogo:last-child > img { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .btn, .btn .seta { transition: none; } }
 
