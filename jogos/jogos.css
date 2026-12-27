@@ -34,6 +34,18 @@
 .jogo-gente + .btn { margin-top: auto; }
 .jogo-gente { padding-bottom: 16px; }
 
+/* ── Como jogar na TV ── */
+.jogos-topo .secao-sub a { color: var(--rosa-link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.na-tv { padding-bottom: clamp(48px, 7vw, 80px); }
+.na-tv h2 { font-size: var(--t-3); }
+.na-tv-passos { list-style: none; counter-reset: passo; display: grid; grid-template-columns: 1fr; gap: 14px; margin: 24px 0; }
+.na-tv-passos li { counter-increment: passo; background: var(--cinza-card); border-radius: var(--r); padding: 20px; overflow-wrap: anywhere; }
+.na-tv-passos li::before {
+    content: counter(passo); width: 32px; height: 32px; border-radius: 50%; margin-bottom: 12px;
+    display: grid; place-items: center; background: var(--navy); color: var(--branco); font-family: var(--display); font-weight: 800;
+}
+.na-tv p { margin-top: 8px; }
+
 /* ── Apoio ── */
 .apoio { margin-inline: var(--inset); border-radius: var(--r-lg); background: var(--rosa-lavado); padding-block: clamp(30px, 5vw, 48px); }
 .apoio-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -56,6 +68,7 @@
 }
 @media (min-width: 861px) {
     .bingo-grid { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+    .na-tv-passos { grid-template-columns: repeat(3, 1fr); gap: 22px; }
 }
 @media (min-width: 1024px) {
     /* duas fileiras de quatro */
