@@ -23,6 +23,13 @@
 .bingo-festa a { color: var(--branco); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding-block: 10px; }
 .bingo-festa a:hover { color: var(--rosa-vivo); }
 
+/* ── Xepa ── */
+.xepa { margin: clamp(20px, 4vw, 40px) var(--inset) 0; border-radius: var(--r-lg); background: var(--rosa-lavado); padding-block: clamp(28px, 5vw, 56px); }
+.xepa-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+.xepa-capa { order: -1; }
+.xepa-capa img { width: 100%; border-radius: var(--r); }
+.xepa-gente { margin: 14px 0 24px; }
+
 /* ── Os outros jogos ── */
 .jogos-lista { list-style: none; display: grid; grid-template-columns: 1fr; gap: 22px; }
 .jogo { display: flex; flex-direction: column; border: 1px solid var(--borda); border-radius: var(--r); overflow: hidden; background: var(--branco); }
@@ -68,6 +75,8 @@
 }
 @media (min-width: 861px) {
     .bingo-grid { grid-template-columns: 1.05fr 1fr; gap: 48px; }
+    .xepa-grid { grid-template-columns: 1fr 1.05fr; gap: 48px; }
+    .xepa-capa { order: 0; }
     .na-tv-passos { grid-template-columns: repeat(3, 1fr); gap: 22px; }
 }
 @media (min-width: 1024px) {
